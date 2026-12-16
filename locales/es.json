@@ -85,6 +85,7 @@
       "notFound": {
         "user": "Usuario no encontrado",
         "task": "Tarea no encontrada",
+        "alarm": "Alarma no encontrada",
         "profile": "Perfil no encontrado",
         "permission": "Permiso no encontrado"
       }
@@ -97,6 +98,9 @@
       "taskCreated": "Tarea creada exitosamente",
       "taskUpdated": "Tarea actualizada exitosamente",
       "taskDeleted": "Tarea eliminada exitosamente",
+      "alarmCreated": "Alarma creada exitosamente",
+      "alarmUpdated": "Alarma actualizada exitosamente",
+      "alarmDeleted": "Alarma eliminada exitosamente",
       "profileCreated": "Perfil creado exitosamente",
       "profileUpdated": "Perfil actualizado exitosamente",
       "profileDeleted": "Perfil eliminado exitosamente",
@@ -108,6 +112,39 @@
       "profileNotFound": "El perfil especificado no existe",
       "profileGuidRequired": "El GUID del perfil es obligatorio",
       "permissionGuidRequired": "El GUID del permiso es obligatorio",
+      "alarmType": {
+        "invalid": "El tipo de alarma debe ser 'once' o 'recurring'"
+      },
+      "recurringFieldsNotAllowed": "Una alarma de tipo once no puede tener campos de repetición",
+      "alarmAtNotAllowed": "Una alarma recurrente no puede tener una fecha y hora concretas",
+      "alarmAt": {
+        "required": "La fecha y hora de la alarma es obligatoria",
+        "invalid": "La fecha y hora de la alarma no es válida"
+      },
+      "timeOfDay": {
+        "required": "La hora de la alarma es obligatoria",
+        "invalid": "La hora debe tener formato HH:mm"
+      },
+      "repeatDays": {
+        "required": "Debes seleccionar al menos un día de la semana",
+        "invalid": "Los días deben ser enteros del 1 (lunes) al 7 (domingo)"
+      },
+      "startDate": {
+        "invalid": "La fecha de inicio debe tener formato YYYY-MM-DD"
+      },
+      "endDate": {
+        "invalid": "La fecha de fin debe tener formato YYYY-MM-DD"
+      },
+      "dateRange": {
+        "invalid": "La fecha de fin no puede ser anterior a la fecha de inicio"
+      },
+      "message": {
+        "tooLong": "El mensaje no puede exceder 255 caracteres",
+        "invalid": "El mensaje debe ser texto"
+      },
+      "active": {
+        "invalid": "El campo active debe ser booleano"
+      },
       "email": {
         "required": "El correo electrónico es obligatorio",
         "invalid": "El correo electrónico no es válido",

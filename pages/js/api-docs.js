@@ -1,7 +1,16 @@
 const API_DOCS_LANGUAGES = {
     en: 'English',
     es: 'Castellano',
-    gl: 'Galego'
+    gl: 'Galego',
+    eu: 'Euskara',
+    ca: 'Català',
+    'ca-valencia': 'Valencià',
+    pt: 'Português',
+    fr: 'Français',
+    it: 'Italiano',
+    de: 'Deutsch',
+    nl: 'Nederlands',
+    ru: 'Русский'
 };
 
 const currentLang = location.pathname.split('/').pop();

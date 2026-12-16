@@ -1,9 +1,17 @@
-const SUPPORTED_LANGUAGES = ['en', 'es', 'gl'];
+const SUPPORTED_LANGUAGES = ['en', 'es', 'gl', 'eu', 'ca', 'ca-valencia', 'pt', 'fr', 'it', 'de', 'nl', 'ru'];
 const DEFAULT_LANGUAGE = 'en';
 
 const dictionaries = Object.fromEntries(
 	SUPPORTED_LANGUAGES.map((lang) => [lang, require(`../locales/${lang}.json`)])
 );
+
+function matchSupportedLanguage(tag) {
+	const normalized = tag.toLowerCase().replace(/_/g, '-');
+	if (SUPPORTED_LANGUAGES.includes(normalized)) return normalized;
+	if (normalized.includes('valencia')) return 'ca-valencia';
+	const base = normalized.split('-')[0];
+	return SUPPORTED_LANGUAGES.includes(base) ? base : null;
+}
 
 function negotiateLanguage(acceptLanguage) {
 	if (!acceptLanguage) return DEFAULT_LANGUAGE;
@@ -12,12 +20,16 @@ function negotiateLanguage(acceptLanguage) {
 		.split(',')
 		.map((part) => {
 			const [tag, quality] = part.trim().split(';q=');
-			return { code: tag.toLowerCase().split('-')[0], quality: quality ? parseFloat(quality) : 1 };
+			return { tag, quality: quality ? parseFloat(quality) : 1 };
 		})
 		.sort((a, b) => b.quality - a.quality);
 
-	const match = candidates.find((c) => SUPPORTED_LANGUAGES.includes(c.code));
-	return match ? match.code : DEFAULT_LANGUAGE;
+	for (const candidate of candidates) {
+		const match = matchSupportedLanguage(candidate.tag);
+		if (match) return match;
+	}
+
+	return DEFAULT_LANGUAGE;
 }
 
 function lookup(lang, key) {

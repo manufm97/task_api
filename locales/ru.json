@@ -1,0 +1,407 @@
+{
+  "nav": {
+    "about": "О проекте",
+    "features": "Возможности",
+    "documentation": "Документация",
+    "swagger": "Swagger",
+    "language": "Язык"
+  },
+  "home": {
+    "title": "Task API - Главная",
+    "heroSubtitle": "Надёжный API для управления задачами",
+    "heroText": "Полное и масштабируемое решение для управления задачами с RESTful-эндпоинтами, безопасной аутентификацией и подробной документацией.",
+    "viewDocs": "Открыть документацию",
+    "exploreFeatures": "Изучить возможности",
+    "aboutTitle": "О Task API",
+    "aboutText": "Task API — современный RESTful API, созданный для упрощения управления задачами в веб- и мобильных приложениях. Построенный на передовых технологиях, он обеспечивает удобный и эффективный процесс разработки.",
+    "featuresTitle": "Основные возможности",
+    "featureSecurityTitle": "Безопасность",
+    "featureSecurityText": "Надёжная JWT-аутентификация и проверка данных для защиты вашей информации.",
+    "featurePerformanceTitle": "Производительность",
+    "featurePerformanceText": "Оптимизирован для быстрых ответов и эффективной обработки больших объёмов данных.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Продуманные эндпоинты в соответствии с лучшими практиками REST API.",
+    "docsTitle": "Документация",
+    "docsText": "Ознакомьтесь с полной документацией API, чтобы начать интегрировать Task API в свои проекты.",
+    "quickStartTitle": "Краткое руководство",
+    "quickStartText": "Изучите основы и выполните первый запрос к API за несколько минут.",
+    "viewReadme": "Открыть README",
+    "apiReferenceTitle": "Справочник API",
+    "apiReferenceText": "Подробная документация по всем эндпоинтам, параметрам и ответам.",
+    "viewApiDocs": "Открыть API Docs",
+    "projectInfo": "Информация о проекте",
+    "database": "База данных"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Страница не найдена"
+  },
+  "footer": {
+    "description": "Современный API для управления задачами. Создан с любовью к качественной разработке.",
+    "usefulLinks": "Полезные ссылки",
+    "copyright": "© 2026 Task API. Все права защищены.",
+    "goToDocs": "Перейти к документации"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "Загрузка README...",
+    "error": "Ошибка загрузки README",
+    "openNewTab": "Открыть в новой вкладке",
+    "close": "Закрыть"
+  },
+  "apiDocs": {
+    "title": "Документация API",
+    "mainEndpoints": "Основные эндпоинты",
+    "listTasks": "Получить все задачи",
+    "createTask": "Создать новую задачу",
+    "updateTask": "Обновить выбранную задачу",
+    "deleteTask": "Удалить выбранную задачу",
+    "authTitle": "Аутентификация",
+    "authText": "API использует JWT (JSON Web Tokens) для аутентификации. Передайте токен в заголовке:",
+    "exampleTitle": "Пример ответа",
+    "exampleTaskTitle": "Пример задачи",
+    "exampleTaskDescription": "Описание задачи",
+    "baseUrl": "Базовый URL",
+    "version": "Версия",
+    "close": "Закрыть"
+  },
+  "toast": {
+    "welcome": "Добро пожаловать в Task API! Изучите документацию, чтобы начать."
+  },
+  "api": {
+    "errors": {
+      "internal": "Внутренняя ошибка сервера",
+      "invalidData": "Некорректные данные",
+      "readme": "Ошибка чтения README",
+      "noPermission": "У вас нет прав на выполнение этого действия",
+      "noToken": "Токен доступа не предоставлен",
+      "invalidToken": "Недействительный или истёкший токен доступа",
+      "invalidCredentials": "Неверные учётные данные",
+      "inactiveUser": "Пользователь неактивен",
+      "adminOnlyAssign": "Только администратор может назначать статус или профиль при создании пользователя",
+      "duplicateUser": "Электронная почта или имя пользователя уже существуют",
+      "permissionAlreadyAssigned": "Разрешение уже назначено этому профилю",
+      "permissionNotAssigned": "Разрешение не назначено этому профилю",
+      "notFound": {
+        "user": "Пользователь не найден",
+        "task": "Задача не найдена",
+        "alarm": "Будильник не найден",
+        "profile": "Профиль не найден",
+        "permission": "Разрешение не найдено"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Вход выполнен успешно",
+      "userCreated": "Пользователь успешно создан",
+      "userUpdated": "Пользователь успешно обновлён",
+      "userDeleted": "Пользователь успешно удалён",
+      "taskCreated": "Задача успешно создана",
+      "taskUpdated": "Задача успешно обновлена",
+      "taskDeleted": "Задача успешно удалена",
+      "alarmCreated": "Будильник успешно создан",
+      "alarmUpdated": "Будильник успешно обновлён",
+      "alarmDeleted": "Будильник успешно удалён",
+      "profileCreated": "Профиль успешно создан",
+      "profileUpdated": "Профиль успешно обновлён",
+      "profileDeleted": "Профиль успешно удалён",
+      "profileAssigned": "Профиль успешно назначен",
+      "permissionAssigned": "Разрешение успешно назначено",
+      "permissionRemoved": "Разрешение успешно удалено из профиля"
+    },
+    "validation": {
+      "profileNotFound": "Указанный профиль не существует",
+      "profileGuidRequired": "GUID профиля обязателен",
+      "permissionGuidRequired": "GUID разрешения обязателен",
+      "alarmType": {
+        "invalid": "Тип будильника должен быть 'once' или 'recurring'"
+      },
+      "recurringFieldsNotAllowed": "Будильник типа once не может содержать поля повторения",
+      "alarmAtNotAllowed": "Повторяющийся будильник не может иметь конкретную дату и время",
+      "alarmAt": {
+        "required": "Дата и время будильника обязательны",
+        "invalid": "Дата и время будильника некорректны"
+      },
+      "timeOfDay": {
+        "required": "Время будильника обязательно",
+        "invalid": "Время должно быть в формате HH:mm"
+      },
+      "repeatDays": {
+        "required": "Выберите хотя бы один день недели",
+        "invalid": "Дни должны быть целыми числами от 1 (понедельник) до 7 (воскресенье)"
+      },
+      "startDate": {
+        "invalid": "Начальная дата должна быть в формате YYYY-MM-DD"
+      },
+      "endDate": {
+        "invalid": "Конечная дата должна быть в формате YYYY-MM-DD"
+      },
+      "dateRange": {
+        "invalid": "Конечная дата не может быть раньше начальной"
+      },
+      "message": {
+        "tooLong": "Сообщение не может превышать 255 символов",
+        "invalid": "Сообщение должно быть текстом"
+      },
+      "active": {
+        "invalid": "Поле active должно быть логическим значением"
+      },
+      "email": {
+        "required": "Электронная почта обязательна",
+        "invalid": "Электронная почта некорректна",
+        "empty": "Электронная почта не может быть пустой"
+      },
+      "password": {
+        "required": "Пароль обязателен",
+        "minLength": "Пароль должен содержать не менее 6 символов"
+      },
+      "userName": {
+        "required": "Имя пользователя обязательно",
+        "empty": "Имя пользователя не может быть пустым",
+        "tooLong": "Имя пользователя не может превышать 50 символов"
+      },
+      "firstName": {
+        "required": "Имя обязательно",
+        "empty": "Имя не может быть пустым",
+        "tooLong": "Имя не может превышать 100 символов"
+      },
+      "lastName1": {
+        "required": "Первая фамилия обязательна",
+        "empty": "Первая фамилия не может быть пустой",
+        "tooLong": "Первая фамилия не может превышать 100 символов"
+      },
+      "lastName2": {
+        "tooLong": "Вторая фамилия не может превышать 100 символов"
+      },
+      "name": {
+        "required": "Название обязательно",
+        "empty": "Название не может быть пустым",
+        "tooLong": "Название не может превышать 100 символов"
+      },
+      "description": {
+        "profileTooLong": "Описание не может превышать 255 символов",
+        "taskTooLong": "Описание не может превышать 1000 символов"
+      },
+      "title": {
+        "required": "Заголовок обязателен",
+        "empty": "Заголовок не может быть пустым",
+        "tooLong": "Заголовок не может превышать 200 символов"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Обзор",
+      "Authorize": "Авторизоваться",
+      "Available authorizations": "Доступные способы авторизации",
+      "Close": "Закрыть",
+      "Servers": "Серверы",
+      "Schemas": "Схемы",
+      "Models": "Модели",
+      "Homepage": "Главная",
+      "Contact API Support": "Связаться с поддержкой API",
+      "default": "по умолчанию",
+      "Try it out": "Попробовать",
+      "Cancel": "Отмена",
+      "Execute": "Выполнить",
+      "Clear": "Очистить",
+      "Parameters": "Параметры",
+      "No parameters": "Нет параметров",
+      "Responses": "Ответы",
+      "Code": "Код",
+      "Description": "Описание",
+      "Links": "Ссылки",
+      "No links": "Нет ссылок",
+      "Media type": "Тип медиа",
+      "Example Value": "Пример значения",
+      "Schema": "Схема",
+      "Request body": "Тело запроса",
+      "Response body": "Тело ответа",
+      "Response headers": "Заголовки ответа",
+      "Server response": "Ответ сервера",
+      "Request URL": "URL запроса",
+      "Download": "Скачать",
+      "Undocumented": "Не задокументировано",
+      "Required": "Обязательно",
+      "Deprecated": "Устарело",
+      "Send empty value": "Отправить пустое значение",
+      "Logout": "Выйти",
+      "Authorized": "Авторизован",
+      "Filter by tag": "Фильтр по тегу",
+      "Expand operation": "Развернуть операцию",
+      "Collapse operation": "Свернуть операцию",
+      "Expand all": "Развернуть всё",
+      "Collapse all": "Свернуть всё",
+      "Show": "Показать",
+      "Hide": "Скрыть",
+      "Name": "Имя",
+      "Value": "Значение",
+      "Value:": "Значение:",
+      "Type": "Тип",
+      "Select a definition": "Выберите определение",
+      "Learn more": "Подробнее",
+      "This operation does not require authorization": "Для этой операции не требуется авторизация",
+      "Value is required": "Значение обязательно",
+      "Errors": "Ошибки",
+      "Resolver error": "Ошибка преобразования",
+      "Filter": "Фильтр",
+      "Copy to clipboard": "Скопировать в буфер обмена",
+      "Users": "Пользователи",
+      "Tasks": "Задачи",
+      "Profiles": "Профили",
+      "Permissions": "Разрешения"
+    },
+    "spec": {
+      "Homepage": "Главная",
+      "Serves the Task API homepage with Material Design interface": "Отдаёт главную страницу Task API с интерфейсом Material Design",
+      "test server": "тестовый сервер",
+      "development server": "сервер разработки",
+      "production server": "производственный сервер",
+      "Successful response": "Успешный ответ",
+      "Health check": "Проверка состояния",
+      "Returns the health status of the API": "Возвращает состояние работоспособности API",
+      "API is healthy": "API работает нормально",
+      "Get README markdown": "Получить README в формате markdown",
+      "Returns the README.md file content as markdown": "Возвращает содержимое файла README.md в формате markdown",
+      "README content": "Содержимое README",
+      "Preparar la reunión semanal": "Подготовить еженедельное совещание",
+      "Revisar el orden del día y preparar las diapositivas": "Проверить повестку и подготовить слайды",
+      "Nueva tarea": "Новая задача",
+      "Descripción de la nueva tarea": "Описание новой задачи",
+      "Revisar la tarea": "Проверить задачу",
+      "Alarma en fecha concreta": "Будильник на конкретную дату",
+      "Alarma recurrente por rango de fechas": "Повторяющийся будильник в диапазоне дат",
+      "Actualiza solo los campos especificados de una alarma": "Обновляет только указанные поля будильника",
+      "Actualizar parcialmente una alarma": "Частично обновить будильник",
+      "Actualizar una alarma completa": "Полностью обновить будильник",
+      "Alarma actualizada exitosamente": "Будильник успешно обновлён",
+      "Alarma creada exitosamente": "Будильник успешно создан",
+      "Alarma eliminada exitosamente": "Будильник успешно удалён",
+      "Alarma encontrada": "Будильник найден",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Создаёт новый будильник, связанный с задачей. Если `type` не указан,\n`recurring` предполагается при наличии полей повторения, иначе `once`.\n",
+      "Crear una alarma para una tarea": "Создать будильник для задачи",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "Дни недели ISO 8601, 1=понедельник ... 7=воскресенье (обязательно для `recurring`)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "Дни недели ISO 8601 (1=понедельник, 7=воскресенье). Обязательно, когда `type` равно `recurring`.",
+      "Elimina una alarma específica asociada a una tarea": "Удаляет конкретный будильник, связанный с задачей",
+      "Eliminar una alarma": "Удалить будильник",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Необязательная конечная дата диапазона (только для `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Необязательная конечная дата диапазона повторения.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Необязательная начальная дата диапазона (только для `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Необязательная начальная дата диапазона повторения.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Конкретные дата и время (обязательно для `once`)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Конкретные дата и время. Обязательно, когда `type` равно `once`.",
+      "Filtrar por alarmas activas o inactivas": "Фильтр по активным или неактивным будильникам",
+      "Filtrar por tipo de alarma": "Фильтр по типу будильника",
+      "GUID de la alarma": "GUID будильника",
+      "GUID de la alarma a eliminar": "GUID удаляемого будильника",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Время дня HH:mm (обязательно для `recurring`)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Время дня в формате HH:mm. Обязательно, когда `type` равно `recurring`.",
+      "Lista de alarmas obtenida exitosamente": "Список будильников успешно получен",
+      "Número de alarmas por página": "Количество будильников на странице",
+      "Obtener las alarmas de una tarea": "Получить будильники задачи",
+      "Obtener una alarma de una tarea": "Получить будильник задачи",
+      "Reemplaza todos los campos de una alarma existente": "Заменяет все поля существующего будильника",
+      "Retorna una alarma específica asociada a una tarea": "Возвращает конкретный будильник, связанный с задачей",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Возвращает постраничный список будильников задачи",
+      "Tarea o alarma no encontrada": "Задача или будильник не найдены",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "Будильник может быть типа `once` (конкретные дата/время) или `recurring`\n(время дня, повторяющееся в выбранные дни недели, при необходимости в диапазоне дат).\n"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": {
+        "description": "Очень низкий"
+      },
+      "low": {
+        "description": "Низкий"
+      },
+      "medium": {
+        "description": "Средний"
+      },
+      "high": {
+        "description": "Высокий"
+      },
+      "very_high": {
+        "description": "Очень высокий"
+      },
+      "critical": {
+        "description": "Критический"
+      },
+      "immediate": {
+        "description": "Немедленный"
+      },
+      "urgent": {
+        "description": "Срочный"
+      }
+    },
+    "statuses": {
+      "created": {
+        "description": "Создана"
+      },
+      "assigned": {
+        "description": "Назначена"
+      },
+      "in_progress": {
+        "description": "В работе"
+      },
+      "completed": {
+        "description": "Завершена"
+      }
+    },
+    "profiles": {
+      "admin": {
+        "name": "Администратор",
+        "description": "Администратор системы с полным доступом"
+      },
+      "user": {
+        "name": "Пользователь",
+        "description": "Обычный пользователь системы"
+      },
+      "viewer": {
+        "name": "Наблюдатель",
+        "description": "Пользователь с доступом только на чтение"
+      }
+    },
+    "permissions": {
+      "tasks_create": {
+        "name": "Создавать задачи",
+        "description": "Разрешает создавать новые задачи"
+      },
+      "tasks_read": {
+        "name": "Просматривать задачи",
+        "description": "Разрешает перечислять и просматривать задачи"
+      },
+      "tasks_update": {
+        "name": "Обновлять задачи",
+        "description": "Разрешает изменять существующие задачи"
+      },
+      "tasks_delete": {
+        "name": "Удалять задачи",
+        "description": "Разрешает удалять задачи"
+      },
+      "users_create": {
+        "name": "Создавать пользователей",
+        "description": "Разрешает создавать новых пользователей"
+      },
+      "users_read": {
+        "name": "Просматривать пользователей",
+        "description": "Разрешает перечислять и просматривать пользователей"
+      },
+      "users_update": {
+        "name": "Обновлять пользователей",
+        "description": "Разрешает изменять существующих пользователей"
+      },
+      "users_delete": {
+        "name": "Удалять пользователей",
+        "description": "Разрешает удалять пользователей"
+      },
+      "profiles_manage": {
+        "name": "Управлять профилями",
+        "description": "Разрешает управлять профилями пользователей"
+      },
+      "permissions_manage": {
+        "name": "Управлять разрешениями",
+        "description": "Разрешает управлять разрешениями системы"
+      }
+    }
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "nav": {
+    "about": "Quant a",
+    "features": "Funcionalitats",
+    "documentation": "Documentació",
+    "swagger": "Swagger",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Task API - Inici",
+    "heroSubtitle": "API robusta per a la gestió de tasques",
+    "heroText": "Una solució completa i escalable per a la gestió de tasques amb endpoints RESTful, autenticació segura i documentació detallada.",
+    "viewDocs": "Veure Documentació",
+    "exploreFeatures": "Explorar Funcionalitats",
+    "aboutTitle": "Quant a Task API",
+    "aboutText": "Task API és una API RESTful moderna dissenyada per facilitar la gestió de tasques en aplicacions web i mòbils. Construïda amb tecnologies d'avantguarda, ofereix una experiència de desenvolupament fluida i eficient.",
+    "featuresTitle": "Funcionalitats Principals",
+    "featureSecurityTitle": "Seguretat",
+    "featureSecurityText": "Autenticació JWT robusta i validació de dades per protegir la teva informació.",
+    "featurePerformanceTitle": "Rendiment",
+    "featurePerformanceText": "Optimitzada per a respostes ràpides i una gestió eficient de grans volums de dades.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Endpoints ben estructurats seguint les millors pràctiques de les APIs REST.",
+    "docsTitle": "Documentació",
+    "docsText": "Accedeix a la documentació completa de l'API per començar a integrar Task API en els teus projectes.",
+    "quickStartTitle": "Guia d'Inici Ràpid",
+    "quickStartText": "Aprèn els conceptes bàsics i fes la teva primera petició a l'API en minuts.",
+    "viewReadme": "Veure README",
+    "apiReferenceTitle": "Referència de l'API",
+    "apiReferenceText": "Documentació detallada de tots els endpoints, paràmetres i respostes.",
+    "viewApiDocs": "Veure API Docs",
+    "projectInfo": "Informació del Projecte",
+    "database": "Base de dades"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Pàgina No Trobada"
+  },
+  "footer": {
+    "description": "API moderna per a la gestió de tasques. Construïda amb passió pel desenvolupament de qualitat.",
+    "usefulLinks": "Enllaços Útils",
+    "copyright": "© 2026 Task API. Tots els drets reservats.",
+    "goToDocs": "Anar a Documentació"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "Carregant README...",
+    "error": "Error en carregar el README",
+    "openNewTab": "Obrir en una nova pestanya",
+    "close": "Tancar"
+  },
+  "apiDocs": {
+    "title": "Documentació de l'API",
+    "mainEndpoints": "Endpoints Principals",
+    "listTasks": "Obtenir totes les tasques",
+    "createTask": "Crear una nova tasca",
+    "updateTask": "Actualitzar una tasca específica",
+    "deleteTask": "Eliminar una tasca específica",
+    "authTitle": "Autenticació",
+    "authText": "L'API utilitza JWT (JSON Web Tokens) per a l'autenticació. Inclou el token a la capçalera:",
+    "exampleTitle": "Exemple de Resposta",
+    "exampleTaskTitle": "Exemple de tasca",
+    "exampleTaskDescription": "Descripció de la tasca",
+    "baseUrl": "URL Base",
+    "version": "Versió",
+    "close": "Tancar"
+  },
+  "toast": {
+    "welcome": "Benvingut a Task API! Explora la documentació per començar."
+  },
+  "api": {
+    "errors": {
+      "internal": "Error intern del servidor",
+      "invalidData": "Dades invàlides",
+      "readme": "Error en llegir el README",
+      "noPermission": "No tens permís per realitzar aquesta acció",
+      "noToken": "Token d'accés no proporcionat",
+      "invalidToken": "Token d'accés invàlid o caducat",
+      "invalidCredentials": "Credencials invàlides",
+      "inactiveUser": "L'usuari està inactiu",
+      "adminOnlyAssign": "Només un administrador pot assignar estat o perfil en crear un usuari",
+      "duplicateUser": "L'email o nom d'usuari ja existeix",
+      "permissionAlreadyAssigned": "El permís ja està assignat a aquest perfil",
+      "permissionNotAssigned": "El permís no està assignat a aquest perfil",
+      "notFound": {
+        "user": "Usuari no trobat",
+        "task": "Tasca no trobada",
+        "alarm": "Alarma no trobada",
+        "profile": "Perfil no trobat",
+        "permission": "Permís no trobat"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Inici de sessió correcte",
+      "userCreated": "Usuari creat correctament",
+      "userUpdated": "Usuari actualitzat correctament",
+      "userDeleted": "Usuari eliminat correctament",
+      "taskCreated": "Tasca creada correctament",
+      "taskUpdated": "Tasca actualitzada correctament",
+      "taskDeleted": "Tasca eliminada correctament",
+      "alarmCreated": "Alarma creada correctament",
+      "alarmUpdated": "Alarma actualitzada correctament",
+      "alarmDeleted": "Alarma eliminada correctament",
+      "profileCreated": "Perfil creat correctament",
+      "profileUpdated": "Perfil actualitzat correctament",
+      "profileDeleted": "Perfil eliminat correctament",
+      "profileAssigned": "Perfil assignat correctament",
+      "permissionAssigned": "Permís assignat correctament",
+      "permissionRemoved": "Permís eliminat del perfil correctament"
+    },
+    "validation": {
+      "profileNotFound": "El perfil especificat no existeix",
+      "profileGuidRequired": "El GUID del perfil és obligatori",
+      "permissionGuidRequired": "El GUID del permís és obligatori",
+      "alarmType": {
+        "invalid": "El tipus d'alarma ha de ser 'once' o 'recurring'"
+      },
+      "recurringFieldsNotAllowed": "Una alarma de tipus once no pot tenir camps de repetició",
+      "alarmAtNotAllowed": "Una alarma recurrent no pot tenir una data i hora concretes",
+      "alarmAt": {
+        "required": "La data i hora de l'alarma és obligatòria",
+        "invalid": "La data i hora de l'alarma no és vàlida"
+      },
+      "timeOfDay": {
+        "required": "L'hora de l'alarma és obligatòria",
+        "invalid": "L'hora ha de tenir el format HH:mm"
+      },
+      "repeatDays": {
+        "required": "Has de seleccionar almenys un dia de la setmana",
+        "invalid": "Els dies han de ser enters de l'1 (dilluns) al 7 (diumenge)"
+      },
+      "startDate": {
+        "invalid": "La data d'inici ha de tenir el format YYYY-MM-DD"
+      },
+      "endDate": {
+        "invalid": "La data de fi ha de tenir el format YYYY-MM-DD"
+      },
+      "dateRange": {
+        "invalid": "La data de fi no pot ser anterior a la data d'inici"
+      },
+      "message": {
+        "tooLong": "El missatge no pot superar els 255 caràcters",
+        "invalid": "El missatge ha de ser text"
+      },
+      "active": {
+        "invalid": "El camp active ha de ser booleà"
+      },
+      "email": {
+        "required": "El correu electrònic és obligatori",
+        "invalid": "El correu electrònic no és vàlid",
+        "empty": "El correu electrònic no pot estar buit"
+      },
+      "password": {
+        "required": "La contrasenya és obligatòria",
+        "minLength": "La contrasenya ha de tenir almenys 6 caràcters"
+      },
+      "userName": {
+        "required": "El nom d'usuari és obligatori",
+        "empty": "El nom d'usuari no pot estar buit",
+        "tooLong": "El nom d'usuari no pot superar els 50 caràcters"
+      },
+      "firstName": {
+        "required": "El primer nom és obligatori",
+        "empty": "El primer nom no pot estar buit",
+        "tooLong": "El primer nom no pot superar els 100 caràcters"
+      },
+      "lastName1": {
+        "required": "El primer cognom és obligatori",
+        "empty": "El primer cognom no pot estar buit",
+        "tooLong": "El primer cognom no pot superar els 100 caràcters"
+      },
+      "lastName2": {
+        "tooLong": "El segon cognom no pot superar els 100 caràcters"
+      },
+      "name": {
+        "required": "El nom és obligatori",
+        "empty": "El nom no pot estar buit",
+        "tooLong": "El nom no pot superar els 100 caràcters"
+      },
+      "description": {
+        "profileTooLong": "La descripció no pot superar els 255 caràcters",
+        "taskTooLong": "La descripció no pot superar els 1000 caràcters"
+      },
+      "title": {
+        "required": "El títol és obligatori",
+        "empty": "El títol no pot estar buit",
+        "tooLong": "El títol no pot superar els 200 caràcters"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Explorar",
+      "Authorize": "Autoritzar",
+      "Available authorizations": "Autoritzacions disponibles",
+      "Close": "Tancar",
+      "Servers": "Servidors",
+      "Schemas": "Esquemes",
+      "Models": "Models",
+      "Homepage": "Inici",
+      "Contact API Support": "Contactar amb el suport de l'API",
+      "default": "per defecte",
+      "Try it out": "Provar",
+      "Cancel": "Cancel·lar",
+      "Execute": "Executar",
+      "Clear": "Netejar",
+      "Parameters": "Paràmetres",
+      "No parameters": "Sense paràmetres",
+      "Responses": "Respostes",
+      "Code": "Codi",
+      "Description": "Descripció",
+      "Links": "Enllaços",
+      "No links": "Sense enllaços",
+      "Media type": "Tipus de mitjà",
+      "Example Value": "Valor d'exemple",
+      "Schema": "Esquema",
+      "Request body": "Cos de la petició",
+      "Response body": "Cos de la resposta",
+      "Response headers": "Capçaleres de la resposta",
+      "Server response": "Resposta del servidor",
+      "Request URL": "URL de la petició",
+      "Download": "Descarregar",
+      "Undocumented": "No documentat",
+      "Required": "Obligatori",
+      "Deprecated": "Obsolet",
+      "Send empty value": "Enviar valor buit",
+      "Logout": "Tancar sessió",
+      "Authorized": "Autoritzat",
+      "Filter by tag": "Filtrar per etiqueta",
+      "Expand operation": "Expandir operació",
+      "Collapse operation": "Contraure operació",
+      "Expand all": "Expandir tot",
+      "Collapse all": "Contraure tot",
+      "Show": "Mostrar",
+      "Hide": "Amagar",
+      "Name": "Nom",
+      "Value": "Valor",
+      "Value:": "Valor:",
+      "Type": "Tipus",
+      "Select a definition": "Selecciona una definició",
+      "Learn more": "Més informació",
+      "This operation does not require authorization": "Aquesta operació no requereix autorització",
+      "Value is required": "El valor és obligatori",
+      "Errors": "Errors",
+      "Resolver error": "Error del resolutor",
+      "Filter": "Filtrar",
+      "Copy to clipboard": "Copiar al porta-retalls",
+      "Users": "Usuaris",
+      "Tasks": "Tasques",
+      "Profiles": "Perfils",
+      "Permissions": "Permisos"
+    },
+    "spec": {
+      "Homepage": "Inici",
+      "Serves the Task API homepage with Material Design interface": "Serveix la pàgina d'inici de Task API amb una interfície Material Design",
+      "test server": "servidor de proves",
+      "development server": "servidor de desenvolupament",
+      "production server": "servidor de producció",
+      "Successful response": "Resposta correcta",
+      "Health check": "Comprovació d'estat",
+      "Returns the health status of the API": "Retorna l'estat de salut de l'API",
+      "API is healthy": "L'API està operativa",
+      "Get README markdown": "Obtenir el README en markdown",
+      "Returns the README.md file content as markdown": "Retorna el contingut del fitxer README.md en markdown",
+      "README content": "Contingut del README",
+      "Preparar la reunión semanal": "Preparar la reunió setmanal",
+      "Revisar el orden del día y preparar las diapositivas": "Revisar l'ordre del dia i preparar les diapositives",
+      "Nueva tarea": "Nova tasca",
+      "Descripción de la nueva tarea": "Descripció de la nova tasca",
+      "Revisar la tarea": "Revisar la tasca",
+      "Alarma en fecha concreta": "Alarma en una data concreta",
+      "Alarma recurrente por rango de fechas": "Alarma recurrent per interval de dates",
+      "Actualiza solo los campos especificados de una alarma": "Actualitza només els camps especificats d'una alarma",
+      "Actualizar parcialmente una alarma": "Actualitza parcialment una alarma",
+      "Actualizar una alarma completa": "Actualitza una alarma completa",
+      "Alarma actualizada exitosamente": "Alarma actualitzada correctament",
+      "Alarma creada exitosamente": "Alarma creada correctament",
+      "Alarma eliminada exitosamente": "Alarma eliminada correctament",
+      "Alarma encontrada": "Alarma trobada",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Crea una nova alarma associada a una tasca. Si s'omet `type`, es dedueix\n`recurring` quan s'envien camps de repetició i `once` en cas contrari.\n",
+      "Crear una alarma para una tarea": "Crear una alarma per a una tasca",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "Dies ISO 8601, 1=dilluns ... 7=diumenge (obligatori per a `recurring`)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "Dies de la setmana ISO 8601 (1=dilluns, 7=diumenge). Obligatori quan `type` és `recurring`.",
+      "Elimina una alarma específica asociada a una tarea": "Elimina una alarma específica associada a una tasca",
+      "Eliminar una alarma": "Eliminar una alarma",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Data de fi opcional de l'interval (només `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Data de fi opcional de l'interval de repetició.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Data d'inici opcional de l'interval (només `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Data d'inici opcional de l'interval de repetició.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Data i hora concretes (obligatori per a `once`)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Data i hora concretes. Obligatori quan `type` és `once`.",
+      "Filtrar por alarmas activas o inactivas": "Filtrar per alarmes actives o inactives",
+      "Filtrar por tipo de alarma": "Filtrar per tipus d'alarma",
+      "GUID de la alarma": "GUID de l'alarma",
+      "GUID de la alarma a eliminar": "GUID de l'alarma a eliminar",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Hora del dia HH:mm (obligatori per a `recurring`)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Hora del dia en format HH:mm. Obligatori quan `type` és `recurring`.",
+      "Lista de alarmas obtenida exitosamente": "Llista d'alarmes obtinguda correctament",
+      "Número de alarmas por página": "Nombre d'alarmes per pàgina",
+      "Obtener las alarmas de una tarea": "Obtenir les alarmes d'una tasca",
+      "Obtener una alarma de una tarea": "Obtenir una alarma d'una tasca",
+      "Reemplaza todos los campos de una alarma existente": "Substitueix tots els camps d'una alarma existent",
+      "Retorna una alarma específica asociada a una tarea": "Retorna una alarma específica associada a una tasca",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Retorna una llista paginada de les alarmes associades a una tasca",
+      "Tarea o alarma no encontrada": "Tasca o alarma no trobada",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "Una alarma pot ser de tipus `once` (data/hora concreta) o `recurring`\n(hora del dia repetida en els dies seleccionats, opcionalment dins d'un interval de dates).\n"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": {
+        "description": "Molt baixa"
+      },
+      "low": {
+        "description": "Baixa"
+      },
+      "medium": {
+        "description": "Mitjana"
+      },
+      "high": {
+        "description": "Alta"
+      },
+      "very_high": {
+        "description": "Molt alta"
+      },
+      "critical": {
+        "description": "Crítica"
+      },
+      "immediate": {
+        "description": "Immediata"
+      },
+      "urgent": {
+        "description": "Urgent"
+      }
+    },
+    "statuses": {
+      "created": {
+        "description": "Creada"
+      },
+      "assigned": {
+        "description": "Assignada"
+      },
+      "in_progress": {
+        "description": "En progrés"
+      },
+      "completed": {
+        "description": "Completada"
+      }
+    },
+    "profiles": {
+      "admin": {
+        "name": "Administrador",
+        "description": "Administrador del sistema amb accés complet"
+      },
+      "user": {
+        "name": "Usuari",
+        "description": "Usuari estàndard del sistema"
+      },
+      "viewer": {
+        "name": "Lector",
+        "description": "Usuari de només lectura"
+      }
+    },
+    "permissions": {
+      "tasks_create": {
+        "name": "Crear tasques",
+        "description": "Permet crear noves tasques"
+      },
+      "tasks_read": {
+        "name": "Veure tasques",
+        "description": "Permet llistar i veure tasques"
+      },
+      "tasks_update": {
+        "name": "Actualitzar tasques",
+        "description": "Permet modificar tasques existents"
+      },
+      "tasks_delete": {
+        "name": "Eliminar tasques",
+        "description": "Permet eliminar tasques"
+      },
+      "users_create": {
+        "name": "Crear usuaris",
+        "description": "Permet crear nous usuaris"
+      },
+      "users_read": {
+        "name": "Veure usuaris",
+        "description": "Permet llistar i veure usuaris"
+      },
+      "users_update": {
+        "name": "Actualitzar usuaris",
+        "description": "Permet modificar usuaris existents"
+      },
+      "users_delete": {
+        "name": "Eliminar usuaris",
+        "description": "Permet eliminar usuaris"
+      },
+      "profiles_manage": {
+        "name": "Gestionar perfils",
+        "description": "Permet gestionar perfils d'usuari"
+      },
+      "permissions_manage": {
+        "name": "Gestionar permisos",
+        "description": "Permet gestionar permisos del sistema"
+      }
+    }
+  }
+}

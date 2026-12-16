@@ -9,6 +9,7 @@ Una API REST para gestión de tareas construida con Node.js, Express y Knex.js c
 - [Instalación](#instalación)
 - [Configuración](#configuración)
 - [Uso](#uso)
+- [Idiomas](#idiomas)
 - [Endpoints de la API](#endpoints-de-la-api)
 - [Base de Datos](#base-de-datos)
 - [Scripts](#scripts)
@@ -80,6 +81,27 @@ node app.js
 
 El servidor arranca en `http://localhost:3000`. Swagger UI está disponible en `http://localhost:3000/api-docs`.
 
+## Idiomas
+
+La interfaz web, los mensajes de la API y la documentación Swagger están disponibles en los siguientes idiomas:
+
+| Código | Idioma |
+| ------ | ------ |
+| `en` | Inglés |
+| `es` | Castellano |
+| `gl` | Gallego |
+| `eu` | Euskera |
+| `ca` | Catalán |
+| `ca-valencia` | Valenciano |
+| `pt` | Portugués |
+| `fr` | Francés |
+| `it` | Italiano |
+| `de` | Alemán |
+| `nl` | Neerlandés |
+| `ru` | Ruso |
+
+El idioma de la API se negocia con la cabecera `Accept-Language` (por ejemplo, `Accept-Language: eu-ES`). En la web se puede cambiar con el selector de banderas y se guarda en `localStorage`. Swagger UI admite rutas como `/api-docs/eu`, `/api-docs/ca-valencia` o `/api-docs/de`, y el spec localizado se sirve en `/api-docs/swagger.json?lang=<codigo>`.
+
 ## Endpoints de la API
 
 ### Tareas
@@ -92,6 +114,35 @@ El servidor arranca en `http://localhost:3000`. Swagger UI está disponible en `
 | `PUT`    | `/api/tasks/:guid` | Actualización completa de una tarea                       |
 | `PATCH`  | `/api/tasks/:guid` | Actualización parcial de una tarea                        |
 | `DELETE` | `/api/tasks/:guid` | Eliminar una tarea                                         |
+
+### Alarmas de tareas
+
+| Método    | Endpoint                                | Descripción                                             |
+| ---------- | --------------------------------------- | -------------------------------------------------------- |
+| `GET`    | `/api/tasks/:guid/alarms`             | Listar alarmas de una tarea (query:`page`, `limit`, `active`) |
+| `GET`    | `/api/tasks/:guid/alarms/:alarmGuid`  | Obtener una alarma por GUID                              |
+| `POST`   | `/api/tasks/:guid/alarms`             | Crear una alarma (`alarm_at` requerido)                 |
+| `PUT`    | `/api/tasks/:guid/alarms/:alarmGuid`  | Actualización completa de una alarma                     |
+| `PATCH`  | `/api/tasks/:guid/alarms/:alarmGuid`  | Actualización parcial de una alarma                      |
+| `DELETE` | `/api/tasks/:guid/alarms/:alarmGuid`  | Eliminar una alarma                                      |
+
+Las alarmas admiten dos tipos:
+
+- `once`: fecha y hora concretas mediante `alarm_at`.
+- `recurring`: hora del día (`time_of_day`, formato `HH:mm`), días de la semana ISO 8601 (`repeat_days`, `1`=lunes ... `7`=domingo) y rango de fechas opcional (`start_date` y `end_date` en formato `YYYY-MM-DD`).
+
+Ejemplo de alarma recurrente (lunes, miércoles y viernes a las 09:00 entre el 20/12/2026 y el 31/01/2027):
+
+```json
+{
+  "type": "recurring",
+  "time_of_day": "09:00",
+  "repeat_days": [1, 3, 5],
+  "start_date": "2026-12-20",
+  "end_date": "2027-01-31",
+  "message": "Revisar la tarea"
+}
+```
 
 ### Usuarios
 
@@ -144,6 +195,7 @@ La base de datos incluye las siguientes tablas:
 - `priorities` — Niveles de prioridad de tareas (Muy Baja a Urgente)
 - `statuses` — Estados de tarea (Creada, Asignada, En Progreso, Completada)
 - `tasks` — Tareas con título, descripción, timestamps y referencia a prioridad
+- `task_alarms` — Alarmas asociadas a tareas (únicas o recurrentes, días de semana y rango de fechas)
 - `task_status_history` — Historial de cambios de estado de tareas
 - `task_comments` — Comentarios en tareas
 - `task_attachments` — Archivos adjuntos a tareas
@@ -192,6 +244,7 @@ task_api/
 │   └── database.js     # Fábrica de instancias Knex
 ├── routes/
 │   ├── tasks.js        # Rutas CRUD de tareas con anotaciones Swagger
+│   ├── task-alarms.js  # Rutas CRUD de alarmas asociadas a tareas
 │   └── users.js        # Rutas CRUD de usuarios y login con anotaciones Swagger
 ├── migrations/         # Migraciones de base de datos
 ├── seeds/              # Archivos seed (estados, prioridades)

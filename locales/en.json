@@ -85,6 +85,7 @@
       "notFound": {
         "user": "User not found",
         "task": "Task not found",
+        "alarm": "Alarm not found",
         "profile": "Profile not found",
         "permission": "Permission not found"
       }
@@ -97,6 +98,9 @@
       "taskCreated": "Task created successfully",
       "taskUpdated": "Task updated successfully",
       "taskDeleted": "Task deleted successfully",
+      "alarmCreated": "Alarm created successfully",
+      "alarmUpdated": "Alarm updated successfully",
+      "alarmDeleted": "Alarm deleted successfully",
       "profileCreated": "Profile created successfully",
       "profileUpdated": "Profile updated successfully",
       "profileDeleted": "Profile deleted successfully",
@@ -108,6 +112,39 @@
       "profileNotFound": "The specified profile does not exist",
       "profileGuidRequired": "The profile GUID is required",
       "permissionGuidRequired": "The permission GUID is required",
+      "alarmType": {
+        "invalid": "Alarm type must be 'once' or 'recurring'"
+      },
+      "recurringFieldsNotAllowed": "A once alarm cannot have recurrence fields",
+      "alarmAtNotAllowed": "A recurring alarm cannot have a specific date and time",
+      "alarmAt": {
+        "required": "The alarm date and time is required",
+        "invalid": "The alarm date and time is not valid"
+      },
+      "timeOfDay": {
+        "required": "Alarm time is required",
+        "invalid": "Alarm time must use HH:mm format"
+      },
+      "repeatDays": {
+        "required": "You must select at least one weekday",
+        "invalid": "Days must be integers from 1 (Monday) to 7 (Sunday)"
+      },
+      "startDate": {
+        "invalid": "Start date must use YYYY-MM-DD format"
+      },
+      "endDate": {
+        "invalid": "End date must use YYYY-MM-DD format"
+      },
+      "dateRange": {
+        "invalid": "End date cannot be earlier than start date"
+      },
+      "message": {
+        "tooLong": "Message cannot exceed 255 characters",
+        "invalid": "Message must be a string"
+      },
+      "active": {
+        "invalid": "The active field must be a boolean"
+      },
       "email": {
         "required": "Email is required",
         "invalid": "Email is not valid",
@@ -206,6 +243,8 @@
       "Crea una nueva tarea en el sistema": "Creates a new task in the system",
       "Título de la tarea": "Task title",
       "Descripción de la tarea": "Task description",
+      "Preparar la reunión semanal": "Prepare the weekly meeting",
+      "Revisar el orden del día y preparar las diapositivas": "Review the agenda and prepare the slides",
       "ID de la prioridad": "Priority ID",
       "Descripción de la nueva tarea": "Description of the new task",
       "Tarea creada exitosamente": "Task created successfully",
@@ -268,7 +307,45 @@
       "Obtener un permiso por GUID": "Get a permission by GUID",
       "Retorna un permiso específico por su GUID": "Returns a specific permission by its GUID",
       "Permiso encontrado": "Permission found",
-      "Permiso no encontrado": "Permission not found"
+      "Permiso no encontrado": "Permission not found",
+      "Actualiza solo los campos especificados de una alarma": "Updates only the specified fields of an alarm",
+      "Actualizar parcialmente una alarma": "Partially update an alarm",
+      "Actualizar una alarma completa": "Update a full alarm",
+      "Alarma actualizada exitosamente": "Alarm updated successfully",
+      "Alarma creada exitosamente": "Alarm created successfully",
+      "Alarma eliminada exitosamente": "Alarm deleted successfully",
+      "Alarma en fecha concreta": "Alarm on a specific date",
+      "Alarma encontrada": "Alarm found",
+      "Alarma recurrente por rango de fechas": "Recurring alarm over a date range",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Creates a new alarm associated with a task. If `type` is omitted,\n`recurring` is inferred when recurrence fields are sent and `once` otherwise.\n",
+      "Crear una alarma para una tarea": "Create an alarm for a task",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "ISO 8601 weekdays, 1=Monday ... 7=Sunday (required for `recurring`)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "ISO 8601 weekdays (1=Monday, 7=Sunday). Required when `type` is `recurring`.",
+      "Elimina una alarma específica asociada a una tarea": "Deletes a specific alarm associated with a task",
+      "Eliminar una alarma": "Delete an alarm",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Optional range end date (only for `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Optional end date of the recurrence range.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Optional range start date (only for `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Optional start date of the recurrence range.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Specific date and time (required for `once`)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Specific date and time. Required when `type` is `once`.",
+      "Filtrar por alarmas activas o inactivas": "Filter by active or inactive alarms",
+      "Filtrar por tipo de alarma": "Filter by alarm type",
+      "GUID de la alarma": "Alarm GUID",
+      "GUID de la alarma a eliminar": "GUID of the alarm to delete",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Time of day HH:mm (required for `recurring`)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Time of day in HH:mm format. Required when `type` is `recurring`.",
+      "Lista de alarmas obtenida exitosamente": "Alarm list retrieved successfully",
+      "Número de alarmas por página": "Number of alarms per page",
+      "Obtener las alarmas de una tarea": "Get a task's alarms",
+      "Obtener una alarma de una tarea": "Get an alarm for a task",
+      "Reemplaza todos los campos de una alarma existente": "Replaces all fields of an existing alarm",
+      "Retorna una alarma específica asociada a una tarea": "Returns a specific alarm associated with a task",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Returns a paginated list of alarms associated with a task",
+      "Tarea o alarma no encontrada": "Task or alarm not found",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "An alarm can be of type `once` (specific date/time) or `recurring`\n(time of day repeated on selected weekdays, optionally within a date range).\n",
+      "Revisar la tarea": "Review the task",
+      "Nueva tarea": "New task"
     }
   },
   "master": {

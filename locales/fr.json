@@ -1,0 +1,407 @@
+{
+  "nav": {
+    "about": "À propos",
+    "features": "Fonctionnalités",
+    "documentation": "Documentation",
+    "swagger": "Swagger",
+    "language": "Langue"
+  },
+  "home": {
+    "title": "Task API - Accueil",
+    "heroSubtitle": "API robuste pour la gestion des tâches",
+    "heroText": "Une solution complète et évolutive pour la gestion des tâches avec des points de terminaison RESTful, une authentification sécurisée et une documentation détaillée.",
+    "viewDocs": "Voir la documentation",
+    "exploreFeatures": "Explorer les fonctionnalités",
+    "aboutTitle": "À propos de Task API",
+    "aboutText": "Task API est une API RESTful moderne conçue pour faciliter la gestion des tâches dans les applications web et mobiles. Construite avec des technologies de pointe, elle offre une expérience de développement fluide et efficace.",
+    "featuresTitle": "Fonctionnalités principales",
+    "featureSecurityTitle": "Sécurité",
+    "featureSecurityText": "Authentification JWT robuste et validation des données pour protéger vos informations.",
+    "featurePerformanceTitle": "Performance",
+    "featurePerformanceText": "Optimisée pour des réponses rapides et une gestion efficace de grands volumes de données.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Points de terminaison bien structurés suivant les meilleures pratiques des API REST.",
+    "docsTitle": "Documentation",
+    "docsText": "Accédez à la documentation complète de l'API pour commencer à intégrer Task API dans vos projets.",
+    "quickStartTitle": "Guide de démarrage rapide",
+    "quickStartText": "Apprenez les bases et effectuez votre première requête à l'API en quelques minutes.",
+    "viewReadme": "Voir le README",
+    "apiReferenceTitle": "Référence de l'API",
+    "apiReferenceText": "Documentation détaillée de tous les points de terminaison, paramètres et réponses.",
+    "viewApiDocs": "Voir l'API Docs",
+    "projectInfo": "Informations sur le projet",
+    "database": "Base de données"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Page non trouvée"
+  },
+  "footer": {
+    "description": "API moderne pour la gestion des tâches. Construite avec passion pour un développement de qualité.",
+    "usefulLinks": "Liens utiles",
+    "copyright": "© 2026 Task API. Tous droits réservés.",
+    "goToDocs": "Aller à la documentation"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "Chargement du README...",
+    "error": "Erreur lors du chargement du README",
+    "openNewTab": "Ouvrir dans un nouvel onglet",
+    "close": "Fermer"
+  },
+  "apiDocs": {
+    "title": "Documentation de l'API",
+    "mainEndpoints": "Points de terminaison principaux",
+    "listTasks": "Obtenir toutes les tâches",
+    "createTask": "Créer une nouvelle tâche",
+    "updateTask": "Mettre à jour une tâche spécifique",
+    "deleteTask": "Supprimer une tâche spécifique",
+    "authTitle": "Authentification",
+    "authText": "L'API utilise JWT (JSON Web Tokens) pour l'authentification. Incluez le jeton dans l'en-tête :",
+    "exampleTitle": "Exemple de réponse",
+    "exampleTaskTitle": "Exemple de tâche",
+    "exampleTaskDescription": "Description de la tâche",
+    "baseUrl": "URL de base",
+    "version": "Version",
+    "close": "Fermer"
+  },
+  "toast": {
+    "welcome": "Bienvenue dans Task API ! Explorez la documentation pour commencer."
+  },
+  "api": {
+    "errors": {
+      "internal": "Erreur interne du serveur",
+      "invalidData": "Données invalides",
+      "readme": "Erreur lors de la lecture du README",
+      "noPermission": "Vous n'avez pas la permission d'effectuer cette action",
+      "noToken": "Jeton d'accès non fourni",
+      "invalidToken": "Jeton d'accès invalide ou expiré",
+      "invalidCredentials": "Identifiants invalides",
+      "inactiveUser": "L'utilisateur est inactif",
+      "adminOnlyAssign": "Seul un administrateur peut attribuer un statut ou un profil lors de la création d'un utilisateur",
+      "duplicateUser": "L'email ou le nom d'utilisateur existe déjà",
+      "permissionAlreadyAssigned": "La permission est déjà attribuée à ce profil",
+      "permissionNotAssigned": "La permission n'est pas attribuée à ce profil",
+      "notFound": {
+        "user": "Utilisateur non trouvé",
+        "task": "Tâche non trouvée",
+        "alarm": "Alarme non trouvée",
+        "profile": "Profil non trouvé",
+        "permission": "Permission non trouvée"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Connexion réussie",
+      "userCreated": "Utilisateur créé avec succès",
+      "userUpdated": "Utilisateur mis à jour avec succès",
+      "userDeleted": "Utilisateur supprimé avec succès",
+      "taskCreated": "Tâche créée avec succès",
+      "taskUpdated": "Tâche mise à jour avec succès",
+      "taskDeleted": "Tâche supprimée avec succès",
+      "alarmCreated": "Alarme créée avec succès",
+      "alarmUpdated": "Alarme mise à jour avec succès",
+      "alarmDeleted": "Alarme supprimée avec succès",
+      "profileCreated": "Profil créé avec succès",
+      "profileUpdated": "Profil mis à jour avec succès",
+      "profileDeleted": "Profil supprimé avec succès",
+      "profileAssigned": "Profil attribué avec succès",
+      "permissionAssigned": "Permission attribuée avec succès",
+      "permissionRemoved": "Permission supprimée du profil avec succès"
+    },
+    "validation": {
+      "profileNotFound": "Le profil spécifié n'existe pas",
+      "profileGuidRequired": "Le GUID du profil est obligatoire",
+      "permissionGuidRequired": "Le GUID de la permission est obligatoire",
+      "alarmType": {
+        "invalid": "Le type d'alarme doit être 'once' ou 'recurring'"
+      },
+      "recurringFieldsNotAllowed": "Une alarme de type once ne peut pas contenir de champs de récurrence",
+      "alarmAtNotAllowed": "Une alarme récurrente ne peut pas avoir de date et d'heure précises",
+      "alarmAt": {
+        "required": "La date et l'heure de l'alarme sont obligatoires",
+        "invalid": "La date et l'heure de l'alarme ne sont pas valides"
+      },
+      "timeOfDay": {
+        "required": "L'heure de l'alarme est obligatoire",
+        "invalid": "L'heure doit être au format HH:mm"
+      },
+      "repeatDays": {
+        "required": "Vous devez sélectionner au moins un jour de la semaine",
+        "invalid": "Les jours doivent être des entiers de 1 (lundi) à 7 (dimanche)"
+      },
+      "startDate": {
+        "invalid": "La date de début doit être au format YYYY-MM-DD"
+      },
+      "endDate": {
+        "invalid": "La date de fin doit être au format YYYY-MM-DD"
+      },
+      "dateRange": {
+        "invalid": "La date de fin ne peut pas être antérieure à la date de début"
+      },
+      "message": {
+        "tooLong": "Le message ne peut pas dépasser 255 caractères",
+        "invalid": "Le message doit être un texte"
+      },
+      "active": {
+        "invalid": "Le champ active doit être un booléen"
+      },
+      "email": {
+        "required": "L'email est obligatoire",
+        "invalid": "L'email n'est pas valide",
+        "empty": "L'email ne peut pas être vide"
+      },
+      "password": {
+        "required": "Le mot de passe est obligatoire",
+        "minLength": "Le mot de passe doit contenir au moins 6 caractères"
+      },
+      "userName": {
+        "required": "Le nom d'utilisateur est obligatoire",
+        "empty": "Le nom d'utilisateur ne peut pas être vide",
+        "tooLong": "Le nom d'utilisateur ne peut pas dépasser 50 caractères"
+      },
+      "firstName": {
+        "required": "Le prénom est obligatoire",
+        "empty": "Le prénom ne peut pas être vide",
+        "tooLong": "Le prénom ne peut pas dépasser 100 caractères"
+      },
+      "lastName1": {
+        "required": "Le premier nom de famille est obligatoire",
+        "empty": "Le premier nom de famille ne peut pas être vide",
+        "tooLong": "Le premier nom de famille ne peut pas dépasser 100 caractères"
+      },
+      "lastName2": {
+        "tooLong": "Le second nom de famille ne peut pas dépasser 100 caractères"
+      },
+      "name": {
+        "required": "Le nom est obligatoire",
+        "empty": "Le nom ne peut pas être vide",
+        "tooLong": "Le nom ne peut pas dépasser 100 caractères"
+      },
+      "description": {
+        "profileTooLong": "La description ne peut pas dépasser 255 caractères",
+        "taskTooLong": "La description ne peut pas dépasser 1000 caractères"
+      },
+      "title": {
+        "required": "Le titre est obligatoire",
+        "empty": "Le titre ne peut pas être vide",
+        "tooLong": "Le titre ne peut pas dépasser 200 caractères"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Explorer",
+      "Authorize": "Autoriser",
+      "Available authorizations": "Autorisations disponibles",
+      "Close": "Fermer",
+      "Servers": "Serveurs",
+      "Schemas": "Schémas",
+      "Models": "Modèles",
+      "Homepage": "Accueil",
+      "Contact API Support": "Contacter le support API",
+      "default": "par défaut",
+      "Try it out": "Essayer",
+      "Cancel": "Annuler",
+      "Execute": "Exécuter",
+      "Clear": "Effacer",
+      "Parameters": "Paramètres",
+      "No parameters": "Aucun paramètre",
+      "Responses": "Réponses",
+      "Code": "Code",
+      "Description": "Description",
+      "Links": "Liens",
+      "No links": "Aucun lien",
+      "Media type": "Type de média",
+      "Example Value": "Valeur d'exemple",
+      "Schema": "Schéma",
+      "Request body": "Corps de la requête",
+      "Response body": "Corps de la réponse",
+      "Response headers": "En-têtes de la réponse",
+      "Server response": "Réponse du serveur",
+      "Request URL": "URL de la requête",
+      "Download": "Télécharger",
+      "Undocumented": "Non documenté",
+      "Required": "Obligatoire",
+      "Deprecated": "Obsolète",
+      "Send empty value": "Envoyer une valeur vide",
+      "Logout": "Se déconnecter",
+      "Authorized": "Autorisé",
+      "Filter by tag": "Filtrer par étiquette",
+      "Expand operation": "Développer l'opération",
+      "Collapse operation": "Réduire l'opération",
+      "Expand all": "Tout développer",
+      "Collapse all": "Tout réduire",
+      "Show": "Afficher",
+      "Hide": "Masquer",
+      "Name": "Nom",
+      "Value": "Valeur",
+      "Value:": "Valeur :",
+      "Type": "Type",
+      "Select a definition": "Sélectionner une définition",
+      "Learn more": "En savoir plus",
+      "This operation does not require authorization": "Cette opération ne nécessite pas d'autorisation",
+      "Value is required": "La valeur est obligatoire",
+      "Errors": "Erreurs",
+      "Resolver error": "Erreur du résolveur",
+      "Filter": "Filtrer",
+      "Copy to clipboard": "Copier dans le presse-papiers",
+      "Users": "Utilisateurs",
+      "Tasks": "Tâches",
+      "Profiles": "Profils",
+      "Permissions": "Permissions"
+    },
+    "spec": {
+      "Homepage": "Accueil",
+      "Serves the Task API homepage with Material Design interface": "Sert la page d'accueil de Task API avec une interface Material Design",
+      "test server": "serveur de test",
+      "development server": "serveur de développement",
+      "production server": "serveur de production",
+      "Successful response": "Réponse réussie",
+      "Health check": "Contrôle de santé",
+      "Returns the health status of the API": "Renvoie l'état de santé de l'API",
+      "API is healthy": "L'API est opérationnelle",
+      "Get README markdown": "Obtenir le README en markdown",
+      "Returns the README.md file content as markdown": "Renvoie le contenu du fichier README.md en markdown",
+      "README content": "Contenu du README",
+      "Preparar la reunión semanal": "Préparer la réunion hebdomadaire",
+      "Revisar el orden del día y preparar las diapositivas": "Réviser l'ordre du jour et préparer les diapositives",
+      "Nueva tarea": "Nouvelle tâche",
+      "Descripción de la nueva tarea": "Description de la nouvelle tâche",
+      "Revisar la tarea": "Vérifier la tâche",
+      "Alarma en fecha concreta": "Alarme à une date précise",
+      "Alarma recurrente por rango de fechas": "Alarme récurrente sur une plage de dates",
+      "Actualiza solo los campos especificados de una alarma": "Met à jour uniquement les champs spécifiés d'une alarme",
+      "Actualizar parcialmente una alarma": "Mettre à jour partiellement une alarme",
+      "Actualizar una alarma completa": "Mettre à jour une alarme complète",
+      "Alarma actualizada exitosamente": "Alarme mise à jour avec succès",
+      "Alarma creada exitosamente": "Alarme créée avec succès",
+      "Alarma eliminada exitosamente": "Alarme supprimée avec succès",
+      "Alarma encontrada": "Alarme trouvée",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Crée une nouvelle alarme associée à une tâche. Si `type` est omis,\n`recurring` est déduit lorsque des champs de récurrence sont envoyés et `once` sinon.\n",
+      "Crear una alarma para una tarea": "Créer une alarme pour une tâche",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "Jours ISO 8601, 1=lundi ... 7=dimanche (obligatoire pour `recurring`)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "Jours de la semaine ISO 8601 (1=lundi, 7=dimanche). Obligatoire lorsque `type` est `recurring`.",
+      "Elimina una alarma específica asociada a una tarea": "Supprime une alarme spécifique associée à une tâche",
+      "Eliminar una alarma": "Supprimer une alarme",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Date de fin de plage facultative (uniquement `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Date de fin facultative de la plage de récurrence.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Date de début de plage facultative (uniquement `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Date de début facultative de la plage de récurrence.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Date et heure précises (obligatoire pour `once`)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Date et heure précises. Obligatoire lorsque `type` est `once`.",
+      "Filtrar por alarmas activas o inactivas": "Filtrer par alarmes actives ou inactives",
+      "Filtrar por tipo de alarma": "Filtrer par type d'alarme",
+      "GUID de la alarma": "GUID de l'alarme",
+      "GUID de la alarma a eliminar": "GUID de l'alarme à supprimer",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Heure de la journée HH:mm (obligatoire pour `recurring`)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Heure de la journée au format HH:mm. Obligatoire lorsque `type` est `recurring`.",
+      "Lista de alarmas obtenida exitosamente": "Liste des alarmes récupérée avec succès",
+      "Número de alarmas por página": "Nombre d'alarmes par page",
+      "Obtener las alarmas de una tarea": "Obtenir les alarmes d'une tâche",
+      "Obtener una alarma de una tarea": "Obtenir une alarme d'une tâche",
+      "Reemplaza todos los campos de una alarma existente": "Remplace tous les champs d'une alarme existante",
+      "Retorna una alarma específica asociada a una tarea": "Renvoie une alarme spécifique associée à une tâche",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Renvoie une liste paginée des alarmes associées à une tâche",
+      "Tarea o alarma no encontrada": "Tâche ou alarme non trouvée",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "Une alarme peut être de type `once` (date/heure précise) ou `recurring`\n(heure de la journée répétée les jours sélectionnés, éventuellement dans une plage de dates).\n"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": {
+        "description": "Très basse"
+      },
+      "low": {
+        "description": "Basse"
+      },
+      "medium": {
+        "description": "Moyenne"
+      },
+      "high": {
+        "description": "Haute"
+      },
+      "very_high": {
+        "description": "Très haute"
+      },
+      "critical": {
+        "description": "Critique"
+      },
+      "immediate": {
+        "description": "Immédiate"
+      },
+      "urgent": {
+        "description": "Urgente"
+      }
+    },
+    "statuses": {
+      "created": {
+        "description": "Créée"
+      },
+      "assigned": {
+        "description": "Assignée"
+      },
+      "in_progress": {
+        "description": "En cours"
+      },
+      "completed": {
+        "description": "Terminée"
+      }
+    },
+    "profiles": {
+      "admin": {
+        "name": "Administrateur",
+        "description": "Administrateur du système avec accès complet"
+      },
+      "user": {
+        "name": "Utilisateur",
+        "description": "Utilisateur standard du système"
+      },
+      "viewer": {
+        "name": "Lecteur",
+        "description": "Utilisateur en lecture seule"
+      }
+    },
+    "permissions": {
+      "tasks_create": {
+        "name": "Créer des tâches",
+        "description": "Permet de créer de nouvelles tâches"
+      },
+      "tasks_read": {
+        "name": "Voir les tâches",
+        "description": "Permet de lister et de voir les tâches"
+      },
+      "tasks_update": {
+        "name": "Mettre à jour les tâches",
+        "description": "Permet de modifier des tâches existantes"
+      },
+      "tasks_delete": {
+        "name": "Supprimer des tâches",
+        "description": "Permet de supprimer des tâches"
+      },
+      "users_create": {
+        "name": "Créer des utilisateurs",
+        "description": "Permet de créer de nouveaux utilisateurs"
+      },
+      "users_read": {
+        "name": "Voir les utilisateurs",
+        "description": "Permet de lister et de voir les utilisateurs"
+      },
+      "users_update": {
+        "name": "Mettre à jour les utilisateurs",
+        "description": "Permet de modifier des utilisateurs existants"
+      },
+      "users_delete": {
+        "name": "Supprimer des utilisateurs",
+        "description": "Permet de supprimer des utilisateurs"
+      },
+      "profiles_manage": {
+        "name": "Gérer les profils",
+        "description": "Permet de gérer les profils utilisateurs"
+      },
+      "permissions_manage": {
+        "name": "Gérer les permissions",
+        "description": "Permet de gérer les permissions du système"
+      }
+    }
+  }
+}

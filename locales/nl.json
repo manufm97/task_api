@@ -1,0 +1,407 @@
+{
+  "nav": {
+    "about": "Over",
+    "features": "Functies",
+    "documentation": "Documentatie",
+    "swagger": "Swagger",
+    "language": "Taal"
+  },
+  "home": {
+    "title": "Task API - Start",
+    "heroSubtitle": "Robuuste API voor taakbeheer",
+    "heroText": "Een complete en schaalbare oplossing voor taakbeheer met RESTful-endpoints, veilige authenticatie en gedetailleerde documentatie.",
+    "viewDocs": "Documentatie bekijken",
+    "exploreFeatures": "Functies verkennen",
+    "aboutTitle": "Over Task API",
+    "aboutText": "Task API is een moderne RESTful-API die taakbeheer in web- en mobiele applicaties vergemakkelijkt. Gebouwd met geavanceerde technologieën, biedt het een soepele en efficiënte ontwikkelervaring.",
+    "featuresTitle": "Hoofdfuncties",
+    "featureSecurityTitle": "Beveiliging",
+    "featureSecurityText": "Robuuste JWT-authenticatie en datavalidatie om uw informatie te beschermen.",
+    "featurePerformanceTitle": "Prestaties",
+    "featurePerformanceText": "Geoptimaliseerd voor snelle antwoorden en efficiënte verwerking van grote hoeveelheden gegevens.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Goed gestructureerde endpoints volgens de best practices voor REST-API's.",
+    "docsTitle": "Documentatie",
+    "docsText": "Bekijk de volledige API-documentatie om Task API in uw projecten te integreren.",
+    "quickStartTitle": "Snelstartgids",
+    "quickStartText": "Leer de basis en doe binnen enkele minuten uw eerste API-verzoek.",
+    "viewReadme": "README bekijken",
+    "apiReferenceTitle": "API-referentie",
+    "apiReferenceText": "Gedetailleerde documentatie van alle endpoints, parameters en antwoorden.",
+    "viewApiDocs": "API Docs bekijken",
+    "projectInfo": "Projectinformatie",
+    "database": "Database"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Pagina niet gevonden"
+  },
+  "footer": {
+    "description": "Moderne API voor taakbeheer. Gebouwd met passie voor kwaliteitsontwikkeling.",
+    "usefulLinks": "Nuttige links",
+    "copyright": "© 2026 Task API. Alle rechten voorbehouden.",
+    "goToDocs": "Naar documentatie"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "README laden...",
+    "error": "Fout bij laden van de README",
+    "openNewTab": "Openen in nieuw tabblad",
+    "close": "Sluiten"
+  },
+  "apiDocs": {
+    "title": "API-documentatie",
+    "mainEndpoints": "Hoofdendpoints",
+    "listTasks": "Alle taken ophalen",
+    "createTask": "Een nieuwe taak maken",
+    "updateTask": "Een specifieke taak bijwerken",
+    "deleteTask": "Een specifieke taak verwijderen",
+    "authTitle": "Authenticatie",
+    "authText": "De API gebruikt JWT (JSON Web Tokens) voor authenticatie. Neem het token op in de header:",
+    "exampleTitle": "Voorbeeldantwoord",
+    "exampleTaskTitle": "Voorbeeltaak",
+    "exampleTaskDescription": "Beschrijving van de taak",
+    "baseUrl": "Basis-URL",
+    "version": "Versie",
+    "close": "Sluiten"
+  },
+  "toast": {
+    "welcome": "Welkom bij Task API! Verken de documentatie om te beginnen."
+  },
+  "api": {
+    "errors": {
+      "internal": "Interne serverfout",
+      "invalidData": "Ongeldige gegevens",
+      "readme": "Fout bij lezen van de README",
+      "noPermission": "U heeft geen toestemming voor deze actie",
+      "noToken": "Geen toegangstoken opgegeven",
+      "invalidToken": "Ongeldig of verlopen toegangstoken",
+      "invalidCredentials": "Ongeldige inloggegevens",
+      "inactiveUser": "De gebruiker is inactief",
+      "adminOnlyAssign": "Alleen een beheerder kan bij het aanmaken van een gebruiker een status of profiel toewijzen",
+      "duplicateUser": "Het e-mailadres of de gebruikersnaam bestaat al",
+      "permissionAlreadyAssigned": "De machtiging is al aan dit profiel toegewezen",
+      "permissionNotAssigned": "De machtiging is niet aan dit profiel toegewezen",
+      "notFound": {
+        "user": "Gebruiker niet gevonden",
+        "task": "Taak niet gevonden",
+        "alarm": "Alarm niet gevonden",
+        "profile": "Profiel niet gevonden",
+        "permission": "Machtiging niet gevonden"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Succesvol ingelogd",
+      "userCreated": "Gebruiker succesvol aangemaakt",
+      "userUpdated": "Gebruiker succesvol bijgewerkt",
+      "userDeleted": "Gebruiker succesvol verwijderd",
+      "taskCreated": "Taak succesvol aangemaakt",
+      "taskUpdated": "Taak succesvol bijgewerkt",
+      "taskDeleted": "Taak succesvol verwijderd",
+      "alarmCreated": "Alarm succesvol aangemaakt",
+      "alarmUpdated": "Alarm succesvol bijgewerkt",
+      "alarmDeleted": "Alarm succesvol verwijderd",
+      "profileCreated": "Profiel succesvol aangemaakt",
+      "profileUpdated": "Profiel succesvol bijgewerkt",
+      "profileDeleted": "Profiel succesvol verwijderd",
+      "profileAssigned": "Profiel succesvol toegewezen",
+      "permissionAssigned": "Machtiging succesvol toegewezen",
+      "permissionRemoved": "Machtiging succesvol verwijderd uit profiel"
+    },
+    "validation": {
+      "profileNotFound": "Het opgegeven profiel bestaat niet",
+      "profileGuidRequired": "De profiel-GUID is verplicht",
+      "permissionGuidRequired": "De machtigings-GUID is verplicht",
+      "alarmType": {
+        "invalid": "Het alarmtype moet 'once' of 'recurring' zijn"
+      },
+      "recurringFieldsNotAllowed": "Een alarm van het type once mag geen herhaalvelden bevatten",
+      "alarmAtNotAllowed": "Een terugkerend alarm mag geen specifieke datum en tijd hebben",
+      "alarmAt": {
+        "required": "De datum en tijd van het alarm zijn verplicht",
+        "invalid": "De datum en tijd van het alarm zijn ongeldig"
+      },
+      "timeOfDay": {
+        "required": "De alarmtijd is verplicht",
+        "invalid": "De tijd moet de notatie HH:mm hebben"
+      },
+      "repeatDays": {
+        "required": "U moet minstens één dag van de week selecteren",
+        "invalid": "De dagen moeten gehele getallen zijn van 1 (maandag) tot 7 (zondag)"
+      },
+      "startDate": {
+        "invalid": "De startdatum moet de notatie YYYY-MM-DD hebben"
+      },
+      "endDate": {
+        "invalid": "De einddatum moet de notatie YYYY-MM-DD hebben"
+      },
+      "dateRange": {
+        "invalid": "De einddatum kan niet vóór de startdatum liggen"
+      },
+      "message": {
+        "tooLong": "Het bericht mag niet langer zijn dan 255 tekens",
+        "invalid": "Het bericht moet tekst zijn"
+      },
+      "active": {
+        "invalid": "Het veld active moet een booleaanse waarde zijn"
+      },
+      "email": {
+        "required": "Het e-mailadres is verplicht",
+        "invalid": "Het e-mailadres is ongeldig",
+        "empty": "Het e-mailadres mag niet leeg zijn"
+      },
+      "password": {
+        "required": "Het wachtwoord is verplicht",
+        "minLength": "Het wachtwoord moet minstens 6 tekens bevatten"
+      },
+      "userName": {
+        "required": "De gebruikersnaam is verplicht",
+        "empty": "De gebruikersnaam mag niet leeg zijn",
+        "tooLong": "De gebruikersnaam mag niet langer zijn dan 50 tekens"
+      },
+      "firstName": {
+        "required": "De voornaam is verplicht",
+        "empty": "De voornaam mag niet leeg zijn",
+        "tooLong": "De voornaam mag niet langer zijn dan 100 tekens"
+      },
+      "lastName1": {
+        "required": "De eerste achternaam is verplicht",
+        "empty": "De eerste achternaam mag niet leeg zijn",
+        "tooLong": "De eerste achternaam mag niet langer zijn dan 100 tekens"
+      },
+      "lastName2": {
+        "tooLong": "De tweede achternaam mag niet langer zijn dan 100 tekens"
+      },
+      "name": {
+        "required": "De naam is verplicht",
+        "empty": "De naam mag niet leeg zijn",
+        "tooLong": "De naam mag niet langer zijn dan 100 tekens"
+      },
+      "description": {
+        "profileTooLong": "De beschrijving mag niet langer zijn dan 255 tekens",
+        "taskTooLong": "De beschrijving mag niet langer zijn dan 1000 tekens"
+      },
+      "title": {
+        "required": "De titel is verplicht",
+        "empty": "De titel mag niet leeg zijn",
+        "tooLong": "De titel mag niet langer zijn dan 200 tekens"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Verkennen",
+      "Authorize": "Autoriseren",
+      "Available authorizations": "Beschikbare autorisaties",
+      "Close": "Sluiten",
+      "Servers": "Servers",
+      "Schemas": "Schema's",
+      "Models": "Modellen",
+      "Homepage": "Startpagina",
+      "Contact API Support": "Contact opnemen met API-ondersteuning",
+      "default": "standaard",
+      "Try it out": "Uitproberen",
+      "Cancel": "Annuleren",
+      "Execute": "Uitvoeren",
+      "Clear": "Wissen",
+      "Parameters": "Parameters",
+      "No parameters": "Geen parameters",
+      "Responses": "Antwoorden",
+      "Code": "Code",
+      "Description": "Beschrijving",
+      "Links": "Links",
+      "No links": "Geen links",
+      "Media type": "Mediatype",
+      "Example Value": "Voorbeeldwaarde",
+      "Schema": "Schema",
+      "Request body": "Verzoekbody",
+      "Response body": "Antwoordbody",
+      "Response headers": "Antwoordheaders",
+      "Server response": "Serverantwoord",
+      "Request URL": "Verzoek-URL",
+      "Download": "Downloaden",
+      "Undocumented": "Niet gedocumenteerd",
+      "Required": "Verplicht",
+      "Deprecated": "Verouderd",
+      "Send empty value": "Lege waarde verzenden",
+      "Logout": "Afmelden",
+      "Authorized": "Geautoriseerd",
+      "Filter by tag": "Filteren op tag",
+      "Expand operation": "Bewerking uitvouwen",
+      "Collapse operation": "Bewerking invouwen",
+      "Expand all": "Alles uitvouwen",
+      "Collapse all": "Alles invouwen",
+      "Show": "Tonen",
+      "Hide": "Verbergen",
+      "Name": "Naam",
+      "Value": "Waarde",
+      "Value:": "Waarde:",
+      "Type": "Type",
+      "Select a definition": "Selecteer een definitie",
+      "Learn more": "Meer informatie",
+      "This operation does not require authorization": "Deze bewerking vereist geen autorisatie",
+      "Value is required": "Waarde is verplicht",
+      "Errors": "Fouten",
+      "Resolver error": "Resolverfout",
+      "Filter": "Filteren",
+      "Copy to clipboard": "Kopiëren naar klembord",
+      "Users": "Gebruikers",
+      "Tasks": "Taken",
+      "Profiles": "Profielen",
+      "Permissions": "Machtigingen"
+    },
+    "spec": {
+      "Homepage": "Startpagina",
+      "Serves the Task API homepage with Material Design interface": "Levert de startpagina van Task API met een Material Design-interface",
+      "test server": "testserver",
+      "development server": "ontwikkelserver",
+      "production server": "productieserver",
+      "Successful response": "Succesvol antwoord",
+      "Health check": "Gezondheidscontrole",
+      "Returns the health status of the API": "Geeft de gezondheidsstatus van de API terug",
+      "API is healthy": "De API is gezond",
+      "Get README markdown": "README ophalen als markdown",
+      "Returns the README.md file content as markdown": "Geeft de inhoud van README.md terug als markdown",
+      "README content": "README-inhoud",
+      "Preparar la reunión semanal": "De wekelijkse vergadering voorbereiden",
+      "Revisar el orden del día y preparar las diapositivas": "De agenda bekijken en de dia's voorbereiden",
+      "Nueva tarea": "Nieuwe taak",
+      "Descripción de la nueva tarea": "Beschrijving van de nieuwe taak",
+      "Revisar la tarea": "De taak bekijken",
+      "Alarma en fecha concreta": "Alarm op een specifieke datum",
+      "Alarma recurrente por rango de fechas": "Terugkerend alarm over een datumbereik",
+      "Actualiza solo los campos especificados de una alarma": "Werkt alleen de opgegeven velden van een alarm bij",
+      "Actualizar parcialmente una alarma": "Alarm gedeeltelijk bijwerken",
+      "Actualizar una alarma completa": "Alarm volledig bijwerken",
+      "Alarma actualizada exitosamente": "Alarm succesvol bijgewerkt",
+      "Alarma creada exitosamente": "Alarm succesvol aangemaakt",
+      "Alarma eliminada exitosamente": "Alarm succesvol verwijderd",
+      "Alarma encontrada": "Alarm gevonden",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Maakt een nieuw alarm aan dat aan een taak is gekoppeld. Als `type` wordt weggelaten,\nwordt `recurring` aangenomen wanneer herhaalvelden worden verzonden en anders `once`.\n",
+      "Crear una alarma para una tarea": "Een alarm voor een taak maken",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "ISO 8601-weekdagen, 1=maandag ... 7=zondag (verplicht voor `recurring`)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "ISO 8601-weekdagen (1=maandag, 7=zondag). Verplicht wanneer `type` `recurring` is.",
+      "Elimina una alarma específica asociada a una tarea": "Verwijdert een specifiek alarm dat aan een taak is gekoppeld",
+      "Eliminar una alarma": "Alarm verwijderen",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Optionele einddatum van het bereik (alleen voor `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Optionele einddatum van het herhaalbereik.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Optionele startdatum van het bereik (alleen voor `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Optionele startdatum van het herhaalbereik.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Specifieke datum en tijd (verplicht voor `once`)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Specifieke datum en tijd. Verplicht wanneer `type` `once` is.",
+      "Filtrar por alarmas activas o inactivas": "Filteren op actieve of inactieve alarmen",
+      "Filtrar por tipo de alarma": "Filteren op alarmtype",
+      "GUID de la alarma": "GUID van het alarm",
+      "GUID de la alarma a eliminar": "GUID van het te verwijderen alarm",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Tijdstip HH:mm (verplicht voor `recurring`)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Tijdstip in de notatie HH:mm. Verplicht wanneer `type` `recurring` is.",
+      "Lista de alarmas obtenida exitosamente": "Alarmlijst succesvol opgehaald",
+      "Número de alarmas por página": "Aantal alarmen per pagina",
+      "Obtener las alarmas de una tarea": "Alarmen van een taak ophalen",
+      "Obtener una alarma de una tarea": "Een alarm van een taak ophalen",
+      "Reemplaza todos los campos de una alarma existente": "Vervangt alle velden van een bestaand alarm",
+      "Retorna una alarma específica asociada a una tarea": "Geeft een specifiek alarm terug dat aan een taak is gekoppeld",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Geeft een pagineerde lijst met alarmen van een taak terug",
+      "Tarea o alarma no encontrada": "Taak of alarm niet gevonden",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "Een alarm kan van het type `once` (specifieke datum/tijd) of `recurring` zijn\n(tijdstip dat op geselecteerde weekdagen wordt herhaald, eventueel binnen een datumbereik).\n"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": {
+        "description": "Zeer laag"
+      },
+      "low": {
+        "description": "Laag"
+      },
+      "medium": {
+        "description": "Gemiddeld"
+      },
+      "high": {
+        "description": "Hoog"
+      },
+      "very_high": {
+        "description": "Zeer hoog"
+      },
+      "critical": {
+        "description": "Kritiek"
+      },
+      "immediate": {
+        "description": "Onmiddellijk"
+      },
+      "urgent": {
+        "description": "Dringend"
+      }
+    },
+    "statuses": {
+      "created": {
+        "description": "Aangemaakt"
+      },
+      "assigned": {
+        "description": "Toegewezen"
+      },
+      "in_progress": {
+        "description": "In behandeling"
+      },
+      "completed": {
+        "description": "Voltooid"
+      }
+    },
+    "profiles": {
+      "admin": {
+        "name": "Beheerder",
+        "description": "Systeembeheerder met volledige toegang"
+      },
+      "user": {
+        "name": "Gebruiker",
+        "description": "Standaard systeemgebruiker"
+      },
+      "viewer": {
+        "name": "Lezer",
+        "description": "Gebruiker met alleen-lezentoegang"
+      }
+    },
+    "permissions": {
+      "tasks_create": {
+        "name": "Taken maken",
+        "description": "Staatt het maken van nieuwe taken toe"
+      },
+      "tasks_read": {
+        "name": "Taken bekijken",
+        "description": "Staatt het opsommen en bekijken van taken toe"
+      },
+      "tasks_update": {
+        "name": "Taken bijwerken",
+        "description": "Staatt het wijzigen van bestaande taken toe"
+      },
+      "tasks_delete": {
+        "name": "Taken verwijderen",
+        "description": "Staatt het verwijderen van taken toe"
+      },
+      "users_create": {
+        "name": "Gebruikers maken",
+        "description": "Staatt het maken van nieuwe gebruikers toe"
+      },
+      "users_read": {
+        "name": "Gebruikers bekijken",
+        "description": "Staatt het opsommen en bekijken van gebruikers toe"
+      },
+      "users_update": {
+        "name": "Gebruikers bijwerken",
+        "description": "Staatt het wijzigen van bestaande gebruikers toe"
+      },
+      "users_delete": {
+        "name": "Gebruikers verwijderen",
+        "description": "Staatt het verwijderen van gebruikers toe"
+      },
+      "profiles_manage": {
+        "name": "Profielen beheren",
+        "description": "Staatt het beheren van gebruikersprofielen toe"
+      },
+      "permissions_manage": {
+        "name": "Machtigingen beheren",
+        "description": "Staatt het beheren van systeemmachtigingen toe"
+      }
+    }
+  }
+}

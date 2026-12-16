@@ -15,6 +15,56 @@ function mapTask(task) {
 
 /**
  * @swagger
+ * components:
+ *   schemas:
+ *     Task:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
+ *         guid:
+ *           type: string
+ *           format: uuid
+ *           example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+ *         title:
+ *           type: string
+ *           description: Título de la tarea
+ *           example: "Preparar la reunión semanal"
+ *         description:
+ *           type: string
+ *           nullable: true
+ *           description: Descripción de la tarea
+ *           example: "Revisar el orden del día y preparar las diapositivas"
+ *         priority_id:
+ *           type: integer
+ *           nullable: true
+ *           description: ID de la prioridad
+ *           example: 3
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *           example: "2026-12-16T12:00:00.000Z"
+ *         updatedAt:
+ *           type: string
+ *           format: date-time
+ *           example: "2026-12-16T12:00:00.000Z"
+ *       required:
+ *         - id
+ *         - guid
+ *         - title
+ *       example:
+ *         id: 1
+ *         guid: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+ *         title: "Preparar la reunión semanal"
+ *         description: "Revisar el orden del día y preparar las diapositivas"
+ *         priority_id: 3
+ *         createdAt: "2026-12-16T12:00:00.000Z"
+ *         updatedAt: "2026-12-16T12:00:00.000Z"
+ */
+
+/**
+ * @swagger
  * /api/tasks:
  *   get:
  *     summary: Obtener todas las tareas

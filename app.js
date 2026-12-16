@@ -80,6 +80,7 @@ app.get('/api-docs/:lang', (req, res) => {
 })
 
 // API routes
+app.use('/api/tasks/:guid/alarms', require('./routes/task-alarms'))
 app.use('/api/tasks', tasksRoutes)
 app.use('/api/users', usersRoutes)
 app.use('/api/profiles', require('./routes/profiles'))

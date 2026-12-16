@@ -1,0 +1,407 @@
+{
+  "nav": {
+    "about": "Honi buruz",
+    "features": "Ezaugarriak",
+    "documentation": "Dokumentazioa",
+    "swagger": "Swagger",
+    "language": "Hizkuntza"
+  },
+  "home": {
+    "title": "Task API - Hasiera",
+    "heroSubtitle": "Zereginen kudeaketarako API sendoa",
+    "heroText": "Zereginak kudeatzeko soluzio osoa eta eskalagarria, RESTful endpointekin, autentifikazio seguruarekin eta dokumentazio zehatzarekin.",
+    "viewDocs": "Ikusi dokumentazioa",
+    "exploreFeatures": "Arakatu ezaugarriak",
+    "aboutTitle": "Task APIri buruz",
+    "aboutText": "Task API web eta mugikorreko aplikazioetan zereginen kudeaketa errazteko diseinatutako RESTful API modernoa da. Azken belaunaldiko teknologiekin eraikia, garapen-esperientzia arina eta eraginkorra eskaintzen du.",
+    "featuresTitle": "Ezaugarri nagusiak",
+    "featureSecurityTitle": "Segurtasuna",
+    "featureSecurityText": "JWT autentifikazio sendoa eta datuen balioztapena zure informazioa babesteko.",
+    "featurePerformanceTitle": "Errendimendua",
+    "featurePerformanceText": "Erantzun azkarretarako eta datu-bolumen handien kudeaketa eraginkorrerako optimizatuta.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Ondo egituratutako endpointak, REST APIen praktika onenei jarraituz.",
+    "docsTitle": "Dokumentazioa",
+    "docsText": "Sartu APIaren dokumentazio osoan Task API zure proiektuetan integratzen hasteko.",
+    "quickStartTitle": "Abiarazte azkarreko gida",
+    "quickStartText": "Ikasi oinarrizko kontzeptuak eta egin zure lehen eskaera APIari minutu batzuetan.",
+    "viewReadme": "Ikusi README",
+    "apiReferenceTitle": "API erreferentzia",
+    "apiReferenceText": "Endpoint, parametro eta erantzun guztien dokumentazio zehatza.",
+    "viewApiDocs": "Ikusi API Docs",
+    "projectInfo": "Proiektuaren informazioa",
+    "database": "Datu-basea"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Orria ez da aurkitu"
+  },
+  "footer": {
+    "description": "Zereginen kudeaketarako API modernoa. Kalitatezko garapenerako grinez eraikia.",
+    "usefulLinks": "Esteka erabilgarriak",
+    "copyright": "© 2026 Task API. Eskubide guztiak erreserbatuta.",
+    "goToDocs": "Joan dokumentaziora"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "READMEa kargatzen...",
+    "error": "Errorea READMEa kargatzean",
+    "openNewTab": "Ireki fitxa berrian",
+    "close": "Itxi"
+  },
+  "apiDocs": {
+    "title": "API dokumentazioa",
+    "mainEndpoints": "Endpoint nagusiak",
+    "listTasks": "Lortu zeregin guztiak",
+    "createTask": "Sortu zeregin berria",
+    "updateTask": "Eguneratu zeregin zehatz bat",
+    "deleteTask": "Ezabatu zeregin zehatz bat",
+    "authTitle": "Autentifikazioa",
+    "authText": "APIak JWT (JSON Web Tokens) erabiltzen du autentifikaziorako. Sartu tokena goiburuan:",
+    "exampleTitle": "Erantzunaren adibidea",
+    "exampleTaskTitle": "Zereginaren adibidea",
+    "exampleTaskDescription": "Zereginaren deskribapena",
+    "baseUrl": "Oinarrizko URLa",
+    "version": "Bertsioa",
+    "close": "Itxi"
+  },
+  "toast": {
+    "welcome": "Ongi etorri Task APIra! Arakatu dokumentazioa hasteko."
+  },
+  "api": {
+    "errors": {
+      "internal": "Zerbitzariaren barne errorea",
+      "invalidData": "Datu baliogabeak",
+      "readme": "Errorea READMEa irakurtzean",
+      "noPermission": "Ez duzu ekintza hau egiteko baimenik",
+      "noToken": "Ez da sarbide-tokena eman",
+      "invalidToken": "Sarbide-token baliogabea edo iraungia",
+      "invalidCredentials": "Kredentzial baliogabeak",
+      "inactiveUser": "Erabiltzailea ez dago aktibo",
+      "adminOnlyAssign": "Administratzaile batek soilik esleitu dezake egoera edo profila erabiltzailea sortzean",
+      "duplicateUser": "Emaila edo erabiltzaile-izena dagoeneko existitzen da",
+      "permissionAlreadyAssigned": "Baimena dagoeneko esleituta dago profil honi",
+      "permissionNotAssigned": "Baimena ez dago esleituta profil honi",
+      "notFound": {
+        "user": "Erabiltzailea ez da aurkitu",
+        "task": "Zeregina ez da aurkitu",
+        "alarm": "Alarma ez da aurkitu",
+        "profile": "Profila ez da aurkitu",
+        "permission": "Baimena ez da aurkitu"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Saio hasiera zuzena",
+      "userCreated": "Erabiltzailea behar bezala sortu da",
+      "userUpdated": "Erabiltzailea behar bezala eguneratu da",
+      "userDeleted": "Erabiltzailea behar bezala ezabatu da",
+      "taskCreated": "Zeregina behar bezala sortu da",
+      "taskUpdated": "Zeregina behar bezala eguneratu da",
+      "taskDeleted": "Zeregina behar bezala ezabatu da",
+      "alarmCreated": "Alarma behar bezala sortu da",
+      "alarmUpdated": "Alarma behar bezala eguneratu da",
+      "alarmDeleted": "Alarma behar bezala ezabatu da",
+      "profileCreated": "Profila behar bezala sortu da",
+      "profileUpdated": "Profila behar bezala eguneratu da",
+      "profileDeleted": "Profila behar bezala ezabatu da",
+      "profileAssigned": "Profila behar bezala esleitu da",
+      "permissionAssigned": "Baimena behar bezala esleitu da",
+      "permissionRemoved": "Baimena behar bezala kendu zaio profilari"
+    },
+    "validation": {
+      "profileNotFound": "Adierazitako profila ez da existitzen",
+      "profileGuidRequired": "Profilaren GUIDa derrigorrezkoa da",
+      "permissionGuidRequired": "Baimenaren GUIDa derrigorrezkoa da",
+      "alarmType": {
+        "invalid": "Alarma motak 'once' edo 'recurring' izan behar du"
+      },
+      "recurringFieldsNotAllowed": "once motako alarmak ezin ditu errepikapen-eremuak izan",
+      "alarmAtNotAllowed": "Alarma errepikakorrak ezin du data eta ordu zehatzik izan",
+      "alarmAt": {
+        "required": "Alarmaren data eta ordua derrigorrezkoak dira",
+        "invalid": "Alarmaren data eta ordua ez dira baliozkoak"
+      },
+      "timeOfDay": {
+        "required": "Alarmaren ordua derrigorrezkoa da",
+        "invalid": "Orduak HH:mm formatua izan behar du"
+      },
+      "repeatDays": {
+        "required": "Asteko egun bat gutxienez hautatu behar duzu",
+        "invalid": "Egunak 1 (astelehena) eta 7 (igandea) arteko zenbaki osoak izan behar dira"
+      },
+      "startDate": {
+        "invalid": "Hasiera datak YYYY-MM-DD formatua izan behar du"
+      },
+      "endDate": {
+        "invalid": "Amaiera datak YYYY-MM-DD formatua izan behar du"
+      },
+      "dateRange": {
+        "invalid": "Amaiera data ezin da hasiera data baino lehenagokoa izan"
+      },
+      "message": {
+        "tooLong": "Mezuak ezin du 255 karaktere baino gehiago izan",
+        "invalid": "Mezuak testua izan behar du"
+      },
+      "active": {
+        "invalid": "active eremuak boolearra izan behar du"
+      },
+      "email": {
+        "required": "Emaila derrigorrezkoa da",
+        "invalid": "Emaila ez da baliozkoa",
+        "empty": "Emaila ezin da hutsik egon"
+      },
+      "password": {
+        "required": "Pasahitza derrigorrezkoa da",
+        "minLength": "Pasahitzak gutxienez 6 karaktere izan behar ditu"
+      },
+      "userName": {
+        "required": "Erabiltzaile-izena derrigorrezkoa da",
+        "empty": "Erabiltzaile-izena ezin da hutsik egon",
+        "tooLong": "Erabiltzaile-izenak ezin du 50 karaktere baino gehiago izan"
+      },
+      "firstName": {
+        "required": "Izena derrigorrezkoa da",
+        "empty": "Izena ezin da hutsik egon",
+        "tooLong": "Izenak ezin du 100 karaktere baino gehiago izan"
+      },
+      "lastName1": {
+        "required": "Lehen abizena derrigorrezkoa da",
+        "empty": "Lehen abizena ezin da hutsik egon",
+        "tooLong": "Lehen abizenak ezin du 100 karaktere baino gehiago izan"
+      },
+      "lastName2": {
+        "tooLong": "Bigarren abizenak ezin du 100 karaktere baino gehiago izan"
+      },
+      "name": {
+        "required": "Izena derrigorrezkoa da",
+        "empty": "Izena ezin da hutsik egon",
+        "tooLong": "Izenak ezin du 100 karaktere baino gehiago izan"
+      },
+      "description": {
+        "profileTooLong": "Deskribapenak ezin du 255 karaktere baino gehiago izan",
+        "taskTooLong": "Deskribapenak ezin du 1000 karaktere baino gehiago izan"
+      },
+      "title": {
+        "required": "Titulua derrigorrezkoa da",
+        "empty": "Titulua ezin da hutsik egon",
+        "tooLong": "Tituluak ezin du 200 karaktere baino gehiago izan"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Arakatu",
+      "Authorize": "Baimendu",
+      "Available authorizations": "Baimen eskuragarriak",
+      "Close": "Itxi",
+      "Servers": "Zerbitzariak",
+      "Schemas": "Eskemak",
+      "Models": "Modeloak",
+      "Homepage": "Hasiera",
+      "Contact API Support": "Jarri harremanetan API laguntzarekin",
+      "default": "lehenetsia",
+      "Try it out": "Probatu",
+      "Cancel": "Utzi",
+      "Execute": "Exekutatu",
+      "Clear": "Garbitu",
+      "Parameters": "Parametroak",
+      "No parameters": "Parametrorik ez",
+      "Responses": "Erantzunak",
+      "Code": "Kodea",
+      "Description": "Deskribapena",
+      "Links": "Estekak",
+      "No links": "Estekarik ez",
+      "Media type": "Media mota",
+      "Example Value": "Adibide-balioa",
+      "Schema": "Eskema",
+      "Request body": "Eskaeraren gorputza",
+      "Response body": "Erantzunaren gorputza",
+      "Response headers": "Erantzunaren goiburuak",
+      "Server response": "Zerbitzariaren erantzuna",
+      "Request URL": "Eskaeraren URLa",
+      "Download": "Deskargatu",
+      "Undocumented": "Dokumentatu gabe",
+      "Required": "Derrigorrezkoa",
+      "Deprecated": "Zaharkituta",
+      "Send empty value": "Bidali balio hutsa",
+      "Logout": "Amaitu saioa",
+      "Authorized": "Baimenduta",
+      "Filter by tag": "Iragazi etiketa bidez",
+      "Expand operation": "Hedatu eragiketa",
+      "Collapse operation": "Tolestu eragiketa",
+      "Expand all": "Hedatu guztiak",
+      "Collapse all": "Tolestu guztiak",
+      "Show": "Erakutsi",
+      "Hide": "Ezkutatu",
+      "Name": "Izena",
+      "Value": "Balioa",
+      "Value:": "Balioa:",
+      "Type": "Mota",
+      "Select a definition": "Hautatu definizio bat",
+      "Learn more": "Lortu informazio gehiago",
+      "This operation does not require authorization": "Eragiketa honek ez du baimenik behar",
+      "Value is required": "Balioa derrigorrezkoa da",
+      "Errors": "Erroreak",
+      "Resolver error": "Ebazlearen errorea",
+      "Filter": "Iragazi",
+      "Copy to clipboard": "Kopiatu arbela",
+      "Users": "Erabiltzaileak",
+      "Tasks": "Zereginak",
+      "Profiles": "Profilak",
+      "Permissions": "Baimenak"
+    },
+    "spec": {
+      "Homepage": "Hasiera",
+      "Serves the Task API homepage with Material Design interface": "Task APIren hasierako orria Material Design interfazearekin zerbitzatzen du",
+      "test server": "probako zerbitzaria",
+      "development server": "garapeneko zerbitzaria",
+      "production server": "ekoizpeneko zerbitzaria",
+      "Successful response": "Erantzun zuzena",
+      "Health check": "Osasun-egiaztapena",
+      "Returns the health status of the API": "APIaren osasun-egoera itzultzen du",
+      "API is healthy": "APIa martxan dago",
+      "Get README markdown": "Lortu README markdown gisa",
+      "Returns the README.md file content as markdown": "README.md fitxategiaren edukia markdown gisa itzultzen du",
+      "README content": "README edukia",
+      "Preparar la reunión semanal": "Asteko bilera prestatu",
+      "Revisar el orden del día y preparar las diapositivas": "Berrikusi gai-zerrenda eta prestatu diapositibak",
+      "Nueva tarea": "Zeregin berria",
+      "Descripción de la nueva tarea": "Zeregin berriaren deskribapena",
+      "Revisar la tarea": "Berrikusi zeregina",
+      "Alarma en fecha concreta": "Data zehatz bateko alarma",
+      "Alarma recurrente por rango de fechas": "Data-tarte bateko alarma errepikakorra",
+      "Actualiza solo los campos especificados de una alarma": "Eguneratzen ditu alarma baten zehaztutako eremuak soilik",
+      "Actualizar parcialmente una alarma": "Alarma bat partzialki eguneratu",
+      "Actualizar una alarma completa": "Alarma osoa eguneratu",
+      "Alarma actualizada exitosamente": "Alarma behar bezala eguneratu da",
+      "Alarma creada exitosamente": "Alarma behar bezala sortu da",
+      "Alarma eliminada exitosamente": "Alarma behar bezala ezabatu da",
+      "Alarma encontrada": "Alarma aurkituta",
+      "Crea una nueva alarma asociada a una tarea. Si se omite `type`, se deduce\n`recurring` cuando se envían campos de repetición y `once` en caso contrario.\n": "Sortu zeregin bati lotutako alarma berria. `type` omitsen bada,\nerrepikapenerako eremuak bidaltzen direnean `recurring` eta bestela `once` suposatzen da.\n",
+      "Crear una alarma para una tarea": "Sortu alarma bat zeregin baterako",
+      "Días ISO 8601, 1=lunes ... 7=domingo (obligatorio para `recurring`)": "ISO 8601 asteko egunak, 1=astelehena ... 7=igandea (`recurring`rentzat beharrezkoa)",
+      "Días de la semana ISO 8601 (1=lunes, 7=domingo). Obligatorio cuando `type` es `recurring`.": "ISO 8601 asteko egunak (1=astelehena, 7=igandea). Beharrezkoa `type` `recurring` denean.",
+      "Elimina una alarma específica asociada a una tarea": "Zeregin bati lotutako alarma zehatz bat ezabatu",
+      "Eliminar una alarma": "Ezabatu alarma bat",
+      "Fecha de fin opcional del rango (solo `recurring`)": "Tartearen amaiera-data hautazkoa (soilik `recurring`)",
+      "Fecha de fin opcional del rango de repetición.": "Errepikapen-tartearen amaiera-data hautazkoa.",
+      "Fecha de inicio opcional del rango (solo `recurring`)": "Tartearen hasiera-data hautazkoa (soilik `recurring`)",
+      "Fecha de inicio opcional del rango de repetición.": "Errepikapen-tartearen hasiera-data hautazkoa.",
+      "Fecha y hora concreta (obligatoria para `once`)": "Data eta ordu zehatza (`once`rentzat beharrezkoa)",
+      "Fecha y hora concreta. Obligatoria cuando `type` es `once`.": "Data eta ordu zehatza. Beharrezkoa `type` `once` denean.",
+      "Filtrar por alarmas activas o inactivas": "Iragazi alarma aktiboak edo inaktiboak",
+      "Filtrar por tipo de alarma": "Iragazi alarma motaren bidez",
+      "GUID de la alarma": "Alarmaren GUIDa",
+      "GUID de la alarma a eliminar": "Ezabatzeko alarmaren GUIDa",
+      "Hora del día HH:mm (obligatoria para `recurring`)": "Eguneko ordua HH:mm (`recurring`rentzat beharrezkoa)",
+      "Hora del día en formato HH:mm. Obligatoria cuando `type` es `recurring`.": "Eguneko ordua HH:mm formatuan. Beharrezkoa `type` `recurring` denean.",
+      "Lista de alarmas obtenida exitosamente": "Alarma-zerrenda behar bezala lortu da",
+      "Número de alarmas por página": "Alarmen kopurua orrialde bakoitzeko",
+      "Obtener las alarmas de una tarea": "Lortu zeregin baten alarmak",
+      "Obtener una alarma de una tarea": "Lortu zeregin baten alarma bat",
+      "Reemplaza todos los campos de una alarma existente": "Ordezkatu alarma existente baten eremu guztiak",
+      "Retorna una alarma específica asociada a una tarea": "Itzuli zeregin bati lotutako alarma zehatz bat",
+      "Retorna una lista paginada de las alarmas asociadas a una tarea": "Itzuli zeregin bati lotutako alarmen zerrenda orrialdetuta",
+      "Tarea o alarma no encontrada": "Zeregina edo alarma ez da aurkitu",
+      "Una alarma puede ser de tipo `once` (fecha/hora concreta) o `recurring`\n(hora del día repetida en los días seleccionados, opcionalmente dentro de un rango de fechas).\n": "Alarma batek `once` (data/ordu zehatza) edo `recurring` mota izan dezake\n(eguneko ordua hautatutako egunetan errepikatuta, aukeran data-tarte batean).\n"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": {
+        "description": "Oso baxua"
+      },
+      "low": {
+        "description": "Baxua"
+      },
+      "medium": {
+        "description": "Ertaina"
+      },
+      "high": {
+        "description": "Altua"
+      },
+      "very_high": {
+        "description": "Oso altua"
+      },
+      "critical": {
+        "description": "Kritikoa"
+      },
+      "immediate": {
+        "description": "Berehalakoa"
+      },
+      "urgent": {
+        "description": "Larria"
+      }
+    },
+    "statuses": {
+      "created": {
+        "description": "Sortuta"
+      },
+      "assigned": {
+        "description": "Esleituta"
+      },
+      "in_progress": {
+        "description": "Abian"
+      },
+      "completed": {
+        "description": "Osatuta"
+      }
+    },
+    "profiles": {
+      "admin": {
+        "name": "Administratzailea",
+        "description": "Sistema-administratzailea, sarbide osoarekin"
+      },
+      "user": {
+        "name": "Erabiltzailea",
+        "description": "Sistemaren erabiltzaile estandarra"
+      },
+      "viewer": {
+        "name": "Irakurlea",
+        "description": "Irakurtzeko soilik den erabiltzailea"
+      }
+    },
+    "permissions": {
+      "tasks_create": {
+        "name": "Zereginak sortu",
+        "description": "Zeregin berriak sortzeko aukera ematen du"
+      },
+      "tasks_read": {
+        "name": "Zereginak ikusi",
+        "description": "Zereginak zerrendatzeko eta ikusteko aukera ematen du"
+      },
+      "tasks_update": {
+        "name": "Zereginak eguneratu",
+        "description": "Dauden zereginak aldatzeko aukera ematen du"
+      },
+      "tasks_delete": {
+        "name": "Zereginak ezabatu",
+        "description": "Zereginak ezabatzeko aukera ematen du"
+      },
+      "users_create": {
+        "name": "Erabiltzaileak sortu",
+        "description": "Erabiltzaile berriak sortzeko aukera ematen du"
+      },
+      "users_read": {
+        "name": "Erabiltzaileak ikusi",
+        "description": "Erabiltzaileak zerrendatzeko eta ikusteko aukera ematen du"
+      },
+      "users_update": {
+        "name": "Erabiltzaileak eguneratu",
+        "description": "Dauden erabiltzaileak aldatzeko aukera ematen du"
+      },
+      "users_delete": {
+        "name": "Erabiltzaileak ezabatu",
+        "description": "Erabiltzaileak ezabatzeko aukera ematen du"
+      },
+      "profiles_manage": {
+        "name": "Profilak kudeatu",
+        "description": "Erabiltzaile-profilak kudeatzeko aukera ematen du"
+      },
+      "permissions_manage": {
+        "name": "Baimenak kudeatu",
+        "description": "Sistemaren baimenak kudeatzeko aukera ematen du"
+      }
+    }
+  }
+}

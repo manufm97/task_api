@@ -1,6 +1,6 @@
 // Task API Homepage JavaScript
 
-const SUPPORTED_LANGUAGES = ['en', 'es', 'gl'];
+const SUPPORTED_LANGUAGES = ['en', 'es', 'gl', 'eu', 'ca', 'ca-valencia', 'pt', 'fr', 'it', 'de', 'nl', 'ru'];
 let translations = {};
 
 // Initialize Material Design components when DOM is loaded
@@ -35,8 +35,12 @@ function detectLanguage() {
     const saved = localStorage.getItem('lang');
     if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
 
-    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    return SUPPORTED_LANGUAGES.includes(browser) ? browser : 'en';
+    const browser = (navigator.language || 'en').toLowerCase().replace(/_/g, '-');
+    if (SUPPORTED_LANGUAGES.includes(browser)) return browser;
+    if (browser.includes('valencia')) return 'ca-valencia';
+
+    const base = browser.split('-')[0];
+    return SUPPORTED_LANGUAGES.includes(base) ? base : 'en';
 }
 
 async function loadTranslations(lang) {
