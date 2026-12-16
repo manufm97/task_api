@@ -1,4 +1,7 @@
-// TaskAPI Homepage JavaScript
+// Task API Homepage JavaScript
+
+const SUPPORTED_LANGUAGES = ['en', 'es', 'gl'];
+let translations = {};
 
 // Initialize Material Design components when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
@@ -7,7 +10,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', initialTheme);
     updateThemeIcon(initialTheme);
-    forceNavColor(initialTheme);
 
     var sidenavElems = document.querySelectorAll('.sidenav');
     M.Sidenav.init(sidenavElems, {
@@ -21,10 +23,113 @@ document.addEventListener('DOMContentLoaded', function() {
     var dropdownElems = document.querySelectorAll('.dropdown-trigger');
     M.Dropdown.init(dropdownElems);
 
+    initLanguage();
     initSmoothScrolling();
     initScrollEffects();
     initEntranceAnimations();
 });
+
+// ── Translations ─────────────────────────────────────────
+
+function detectLanguage() {
+    const saved = localStorage.getItem('lang');
+    if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
+
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return SUPPORTED_LANGUAGES.includes(browser) ? browser : 'en';
+}
+
+async function loadTranslations(lang) {
+    const response = await fetch(`/locales/${lang}.json`);
+    if (!response.ok) throw new Error(`Cannot load translations for ${lang}`);
+
+    translations = await response.json();
+    document.documentElement.lang = lang;
+    applyTranslations();
+    markActiveLanguage(lang);
+}
+
+function t(key) {
+    const value = key.split('.').reduce((node, part) => (node && node[part] !== undefined ? node[part] : undefined), translations);
+    return typeof value === 'string' ? value : key;
+}
+
+function applyTranslations() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+    });
+}
+
+function markActiveLanguage(lang) {
+    document.querySelectorAll('.lang-trigger .lang-flag').forEach(flag => {
+        flag.src = `pages/flags/${lang}.svg`;
+        flag.alt = lang;
+    });
+    document.querySelectorAll('.lang-option').forEach(option => {
+        const selected = option.dataset.lang === lang;
+        option.setAttribute('aria-selected', String(selected));
+        option.classList.toggle('active', selected);
+    });
+}
+
+function closeLanguageMenus() {
+    document.querySelectorAll('.lang-menu').forEach(menu => {
+        menu.hidden = true;
+    });
+    document.querySelectorAll('.lang-trigger').forEach(trigger => {
+        trigger.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function toggleLanguageMenu(dropdown) {
+    const menu = dropdown.querySelector('.lang-menu');
+    const trigger = dropdown.querySelector('.lang-trigger');
+    const willOpen = menu.hidden;
+
+    closeLanguageMenus();
+    menu.hidden = !willOpen;
+    trigger.setAttribute('aria-expanded', String(willOpen));
+}
+
+async function setLanguage(lang) {
+    if (!SUPPORTED_LANGUAGES.includes(lang)) return;
+
+    localStorage.setItem('lang', lang);
+    try {
+        await loadTranslations(lang);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+function initLanguage() {
+    setLanguage(detectLanguage());
+
+    document.addEventListener('click', function(event) {
+        const trigger = event.target.closest('.lang-trigger');
+        if (trigger) {
+            toggleLanguageMenu(trigger.closest('.lang-dropdown'));
+            return;
+        }
+
+        const option = event.target.closest('.lang-option');
+        if (option) {
+            closeLanguageMenus();
+            setLanguage(option.dataset.lang);
+            return;
+        }
+
+        if (!event.target.closest('.lang-dropdown')) {
+            closeLanguageMenus();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') closeLanguageMenus();
+    });
+}
+
+// ── Theme ────────────────────────────────────────────────
 
 function toggleTheme() {
     const current = document.documentElement.getAttribute('data-theme');
@@ -36,18 +141,6 @@ function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     updateThemeIcon(theme);
-    forceNavColor(theme);
-}
-
-function forceNavColor(theme) {
-    const nav = document.querySelector('nav');
-    if (nav) {
-        nav.style.setProperty('background-color', theme === 'dark' ? '#0d47a1' : '', 'important');
-    }
-    const footer = document.querySelector('footer.page-footer');
-    if (footer) {
-        footer.style.setProperty('background-color', theme === 'dark' ? '#0d47a1' : '', 'important');
-    }
 }
 
 function updateThemeIcon(theme) {
@@ -143,46 +236,46 @@ function showApiDocs() {
     const modalContent = `
         <div id="api-docs-modal" class="modal modal-fixed-footer">
             <div class="modal-content">
-                <h4><i class="material-icons left">api</i>Documentación de la API</h4>
+                <h4><svg class="logo logo-inline" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg>${t('apiDocs.title')}</h4>
                 <div class="docs-content">
                     <div class="row">
                         <div class="col s12">
-                            <h5>Endpoints Principales</h5>
+                            <h5>${t('apiDocs.mainEndpoints')}</h5>
                             <div class="collection">
                                 <div class="collection-item">
                                     <span class="badge green white-text">GET</span>
                                     <strong>/api/tasks</strong><br>
-                                    <span class="grey-text">Obtener todas las tareas</span>
+                                    <span class="grey-text">${t('apiDocs.listTasks')}</span>
                                 </div>
                                 <div class="collection-item">
                                     <span class="badge blue white-text">POST</span>
                                     <strong>/api/tasks</strong><br>
-                                    <span class="grey-text">Crear una nueva tarea</span>
+                                    <span class="grey-text">${t('apiDocs.createTask')}</span>
                                 </div>
                                 <div class="collection-item">
                                     <span class="badge orange white-text">PUT</span>
                                     <strong>/api/tasks/:guid</strong><br>
-                                    <span class="grey-text">Actualizar una tarea específica</span>
+                                    <span class="grey-text">${t('apiDocs.updateTask')}</span>
                                 </div>
                                 <div class="collection-item">
                                     <span class="badge red white-text">DELETE</span>
                                     <strong>/api/tasks/:guid</strong><br>
-                                    <span class="grey-text">Eliminar una tarea específica</span>
+                                    <span class="grey-text">${t('apiDocs.deleteTask')}</span>
                                 </div>
                             </div>
                             
-                            <h5>Autenticación</h5>
-                            <p>La API utiliza JWT (JSON Web Tokens) para autenticación. Incluye el token en el header:</p>
+                            <h5>${t('apiDocs.authTitle')}</h5>
+                            <p>${t('apiDocs.authText')}</p>
                             <div class="grey lighten-4" style="padding: 15px; border-radius: 4px; margin: 15px 0;">
-                                <code>Authorization: Bearer &lt;tu-jwt-token&gt;</code>
+                                <code>Authorization: Bearer &lt;token&gt;</code>
                             </div>
                             
-                            <h5>Ejemplo de Respuesta</h5>
+                            <h5>${t('apiDocs.exampleTitle')}</h5>
                             <div class="grey lighten-4" style="padding: 15px; border-radius: 4px; margin: 15px 0;">
                                 <pre><code>{
   "id": 1,
-  "title": "Ejemplo de tarea",
-  "description": "Descripción de la tarea",
+  "title": "${t('apiDocs.exampleTaskTitle')}",
+  "description": "${t('apiDocs.exampleTaskDescription')}",
   "completed": false,
   "created_at": "2025-06-17T15:30:00Z",
   "updated_at": "2025-06-17T15:30:00Z"
@@ -193,7 +286,7 @@ function showApiDocs() {
                                 <div class="col s12 m6">
                                     <div class="card blue-grey lighten-5">
                                         <div class="card-content">
-                                            <span class="card-title">Base URL</span>
+                                            <span class="card-title">${t('apiDocs.baseUrl')}</span>
                                             <code>http://localhost:3000/api</code>
                                         </div>
                                     </div>
@@ -201,7 +294,7 @@ function showApiDocs() {
                                 <div class="col s12 m6">
                                     <div class="card blue-grey lighten-5">
                                         <div class="card-content">
-                                            <span class="card-title">Versión</span>
+                                            <span class="card-title">${t('apiDocs.version')}</span>
                                             <code>v1.0.0</code>
                                         </div>
                                     </div>
@@ -213,7 +306,7 @@ function showApiDocs() {
             </div>
             <div class="modal-footer">
                 <a href="#!" class="modal-close btn blue waves-effect waves-light">
-                    <i class="material-icons left">close</i>Cerrar
+                    <i class="material-icons left">close</i>${t('apiDocs.close')}
                 </a>
             </div>
         </div>
@@ -289,15 +382,15 @@ async function showReadmeModal() {
                     <div class="circle-clipper left"><div class="circle"></div></div>
                 </div>
             </div>
-            <p class="grey-text">Cargando README...</p>
+            <p class="grey-text">${t('readme.loading')}</p>
         </div>
     `;
     
     modalInstance.open();
     
     try {
-        const response = await fetch('/api/readme');
-        if (!response.ok) throw new Error('No se pudo cargar el README');
+        const response = await fetch('/api/readme', { headers: { 'Accept-Language': currentLanguage() } });
+        if (!response.ok) throw new Error(t('readme.error'));
         
         const markdown = await response.text();
         const html = marked.parse(markdown);
@@ -311,14 +404,18 @@ async function showReadmeModal() {
         contentEl.innerHTML = `
             <div class="center-align" style="padding: 40px;">
                 <i class="material-icons large red-text">error_outline</i>
-                <h5 class="red-text">Error al cargar el README</h5>
+                <h5 class="red-text">${t('readme.error')}</h5>
                 <p class="grey-text">${error.message}</p>
                 <a href="README.md" target="_blank" class="btn blue waves-effect waves-light">
-                    <i class="material-icons left">launch</i>Abrir en nueva pestaña
+                    <i class="material-icons left">launch</i>${t('readme.openNewTab')}
                 </a>
             </div>
         `;
     }
+}
+
+function currentLanguage() {
+    return document.documentElement.lang || 'en';
 }
 
 // Add click animation to buttons
@@ -377,7 +474,7 @@ addButtonClickEffect();
 // Add loading animation for documentation links
 function showLoadingAnimation(button) {
     const originalContent = button.innerHTML;
-    button.innerHTML = '<i class="material-icons left rotating">refresh</i>Cargando...';
+    button.innerHTML = `<i class="material-icons left rotating">refresh</i>${t('readme.loading')}`;
     button.disabled = true;
     
     setTimeout(() => {
@@ -402,6 +499,7 @@ const rotatingStyle = document.createElement('style');
 rotatingStyle.textContent = rotatingCSS;
 document.head.appendChild(rotatingStyle);
 
+
 // Toast notifications for user feedback
 function showToast(message, duration = 3000) {
     M.toast({
@@ -413,6 +511,5 @@ function showToast(message, duration = 3000) {
 
 // Add welcome message
 setTimeout(() => {
-    showToast('¡Bienvenido a TaskAPI! Explora la documentación para comenzar.');
+    showToast(t('toast.welcome'));
 }, 2000);
-

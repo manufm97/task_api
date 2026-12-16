@@ -2,13 +2,15 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/database');
 const authMiddleware = require('../middleware/auth');
+const { requirePermission } = require('../middleware/permissions');
+const { translateRow } = require('../middleware/i18n');
 
-router.use(authMiddleware);
+router.use(authMiddleware, requirePermission('permissions', 'manage'));
 
-function mapPermission(row) {
+function mapPermission(row, t) {
 	if (!row) return null;
 	const { created_at, updated_at, ...rest } = row;
-	return { ...rest, createdAt: created_at, updatedAt: updated_at };
+	return translateRow(t, 'permissions', { ...rest, createdAt: created_at, updatedAt: updated_at });
 }
 
 /**
@@ -81,11 +83,11 @@ router.get('/', async (req, res) => {
 
 		res.status(200).json({
 			success: true,
-			data: rows.map(mapPermission),
+			data: rows.map((row) => mapPermission(row, req.t)),
 			pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -125,12 +127,12 @@ router.get('/:guid', async (req, res) => {
 		const permission = await db('permissions').where({ guid }).first();
 
 		if (!permission) {
-			return res.status(404).json({ success: false, message: 'Permiso no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.permission') });
 		}
 
-		res.status(200).json({ success: true, data: mapPermission(permission) });
+		res.status(200).json({ success: true, data: mapPermission(permission, req.t) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 

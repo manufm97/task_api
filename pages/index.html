@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskAPI - Home</title>
+    <title data-i18n="home.title">Task API - Home</title>
     
     <!-- Material Design Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -22,12 +22,13 @@
     <nav class="blue darken-2">
         <div class="nav-wrapper container">
             <a href="/" class="brand-logo">
-                <i class="material-icons left">code</i>TaskAPI
+                <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg>Task API
             </a>
             <ul id="nav-mobile" class="right hide-on-med-and-down">
-                <li><a href="#about">Acerca de</a></li>
-                <li><a href="#features">Características</a></li>
-                <li><a href="#docs" class="btn white blue-text waves-effect waves-light">Documentación</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                <li><a href="#docs" class="btn white blue-text waves-effect waves-light" data-i18n="nav.documentation">Documentation</a></li>
+                <li class="lang-switch"><div class="lang-dropdown"><button type="button" class="lang-trigger" aria-label="Language" aria-haspopup="listbox" aria-expanded="false"><img class="lang-flag" src="pages/flags/en.svg" alt=""></button><div class="lang-menu" role="listbox" hidden><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="en"><img class="lang-flag" src="pages/flags/en.svg" alt=""><span>English</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><img class="lang-flag" src="pages/flags/es.svg" alt=""><span>Castellano</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="gl"><img class="lang-flag" src="pages/flags/gl.svg" alt=""><span>Galego</span></button></div></div></li>
             </ul>
             
             <!-- Mobile menu trigger -->
@@ -39,9 +40,10 @@
     
     <!-- Mobile Sidenav -->
     <ul class="sidenav" id="mobile-demo">
-        <li><a href="#about">Acerca de</a></li>
-        <li><a href="#features">Características</a></li>
-        <li><a href="#docs">Documentación</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#docs" data-i18n="nav.documentation">Documentation</a></li>
+        <li class="lang-switch"><div class="lang-dropdown"><button type="button" class="lang-trigger" aria-label="Language" aria-haspopup="listbox" aria-expanded="false"><img class="lang-flag" src="pages/flags/en.svg" alt=""></button><div class="lang-menu" role="listbox" hidden><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="en"><img class="lang-flag" src="pages/flags/en.svg" alt=""><span>English</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><img class="lang-flag" src="pages/flags/es.svg" alt=""><span>Castellano</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="gl"><img class="lang-flag" src="pages/flags/gl.svg" alt=""><span>Galego</span></button></div></div></li>
     </ul>
     
     <!-- Hero Section -->
@@ -51,22 +53,21 @@
                 <div class="col s12 center-align">
                     <div class="hero-content">
                         <h1 class="hero-title blue-text text-darken-2">
-                            <i class="material-icons large">api</i><br>
-                            TaskAPI
+                            <svg class="logo logo-hero" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg>
+                            Task API
                         </h1>
-                        <h5 class="grey-text text-darken-2">API robusta para gestión de tareas</h5>
-                        <p class="flow-text grey-text text-darken-1">
-                            Una solución completa y escalable para la gestión de tareas con endpoints RESTful,
-                            autenticación segura y documentación detallada.
+                        <h5 class="grey-text text-darken-2" data-i18n="home.heroSubtitle">Robust API for task management</h5>
+                        <p class="flow-text grey-text text-darken-1" data-i18n="home.heroText">
+                            A complete and scalable solution for task management with RESTful endpoints, secure authentication and detailed documentation.
                         </p>
                         <div class="hero-buttons">
                             <a href="#docs" class="btn-large blue darken-1 waves-effect waves-light">
                                 <i class="material-icons left">description</i>
-                                Ver Documentación
+                                <span data-i18n="home.viewDocs">View Documentation</span>
                             </a>
                             <a href="#features" class="btn-large blue-grey waves-effect waves-light">
                                 <i class="material-icons left">explore</i>
-                                Explorar Características
+                                <span data-i18n="home.exploreFeatures">Explore Features</span>
                             </a>
                         </div>
                     </div>
@@ -80,11 +81,9 @@
         <div class="container">
             <div class="row">
                 <div class="col s12 center-align">
-                    <h3 class="blue-text text-darken-2">Acerca de TaskAPI</h3>
-                    <p class="flow-text grey-text text-darken-1">
-                        TaskAPI es una API RESTful moderna diseñada para facilitar la gestión de tareas
-                        en aplicaciones web y móviles. Construida con tecnologías de vanguardia,
-                        ofrece una experiencia de desarrollo fluida y eficiente.
+                    <h3 class="blue-text text-darken-2" data-i18n="home.aboutTitle">About Task API</h3>
+                    <p class="flow-text grey-text text-darken-1" data-i18n="home.aboutText">
+                        Task API is a modern RESTful API designed to make task management easier in web and mobile applications. Built with cutting-edge technologies, it offers a smooth and efficient development experience.
                     </p>
                 </div>
             </div>
@@ -96,7 +95,7 @@
         <div class="container">
             <div class="row">
                 <div class="col s12 center-align">
-                    <h3 class="blue-text text-darken-2">Características Principales</h3>
+                    <h3 class="blue-text text-darken-2" data-i18n="home.featuresTitle">Main Features</h3>
                 </div>
             </div>
             <div class="row">
@@ -104,8 +103,8 @@
                     <div class="card hoverable">
                         <div class="card-content center-align">
                             <i class="material-icons large blue-text">security</i>
-                            <h5>Seguridad</h5>
-                            <p>Autenticación JWT robusta y validación de datos para proteger tu información.</p>
+                            <h5 data-i18n="home.featureSecurityTitle">Security</h5>
+                            <p data-i18n="home.featureSecurityText">Robust JWT authentication and data validation to protect your information.</p>
                         </div>
                     </div>
                 </div>
@@ -113,8 +112,8 @@
                     <div class="card hoverable">
                         <div class="card-content center-align">
                             <i class="material-icons large blue-text">speed</i>
-                            <h5>Rendimiento</h5>
-                            <p>Optimizada para respuestas rápidas y manejo eficiente de grandes volúmenes de datos.</p>
+                            <h5 data-i18n="home.featurePerformanceTitle">Performance</h5>
+                            <p data-i18n="home.featurePerformanceText">Optimized for fast responses and efficient handling of large volumes of data.</p>
                         </div>
                     </div>
                 </div>
@@ -122,8 +121,8 @@
                     <div class="card hoverable">
                         <div class="card-content center-align">
                             <i class="material-icons large blue-text">code</i>
-                            <h5>RESTful</h5>
-                            <p>Endpoints bien estructurados siguiendo las mejores prácticas de APIs REST.</p>
+                            <h5 data-i18n="home.featureRestTitle">RESTful</h5>
+                            <p data-i18n="home.featureRestText">Well-structured endpoints that follow REST API best practices.</p>
                         </div>
                     </div>
                 </div>
@@ -136,44 +135,45 @@
         <div class="container">
             <div class="row">
                 <div class="col s12 center-align">
-                    <h3 class="blue-text text-darken-2">Documentación</h3>
-                    <p class="flow-text grey-text text-darken-1">
-                        Accede a la documentación completa de la API para comenzar a integrar TaskAPI en tus proyectos.
+                    <h3 class="blue-text text-darken-2" data-i18n="home.docsTitle">Documentation</h3>
+                    <p class="flow-text grey-text text-darken-1" data-i18n="home.docsText">
+                        Access the full API documentation to start integrating Task API into your projects.
                     </p>
                     <div class="documentation-card">
                         <div class="card large">
                             <div class="card-content">
                                 <div class="row">
                                     <div class="col s12 m6">
-                                        <h5><i class="material-icons left">book</i>Guía de Inicio Rápido</h5>
-                                        <p>Aprende los conceptos básicos y realiza tu primera petición a la API en minutos.</p>
+                                        <h5 class="doc-card-title"><i class="material-icons doc-icon">book</i><span data-i18n="home.quickStartTitle">Quick Start Guide</span></h5>
+                                        <p data-i18n="home.quickStartText">Learn the basics and make your first API request in minutes.</p>
                                         <a href="#" class="btn blue waves-effect waves-light" onclick="showReadmeModal(); return false;">
                                             <i class="material-icons left">launch</i>
-                                            Ver README
+                                            <span data-i18n="home.viewReadme">View README</span>
                                         </a>
                                     </div>
                                     <div class="col s12 m6">
-                                        <h5><i class="material-icons left">api</i>Referencia de API</h5>
-                                        <p>Documentación detallada de todos los endpoints, parámetros y respuestas.</p>
-                                        <a href="#" class="btn blue-grey waves-effect waves-light" onclick="showApiDocs()">
+                                        <h5 class="doc-card-title"><svg class="logo doc-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg><span data-i18n="home.apiReferenceTitle">API Reference</span></h5>
+                                        <p data-i18n="home.apiReferenceText">Detailed documentation of all endpoints, parameters and responses.</p>
+                                        <a href="#" class="btn blue waves-effect waves-light" onclick="showApiDocs()">
                                             <i class="material-icons left">description</i>
-                                            Ver API Docs
+                                            <span data-i18n="home.viewApiDocs">View API Docs</span>
                                         </a>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col s12">
                                         <div class="divider"></div>
-                                        <br>
-                                        <h6><i class="material-icons left">info</i>Información del Proyecto</h6>
-                                        <div class="chip">
-                                            <i class="material-icons tiny">code</i> Node.js + Express
-                                        </div>
-                                        <div class="chip">
-                                            <i class="material-icons tiny">storage</i> Base de datos
-                                        </div>
-                                        <div class="chip">
-                                            <i class="material-icons tiny">verified_user</i> JWT Auth
+                                        <h5 class="doc-card-title"><i class="material-icons doc-icon">info</i><span data-i18n="home.projectInfo">Project Information</span></h5>
+                                        <div class="row info-grid">
+                                            <div class="col s12 m4">
+                                                <div class="info-tile"><i class="material-icons doc-icon">code</i><span>Node.js + Express</span></div>
+                                            </div>
+                                            <div class="col s12 m4">
+                                                <div class="info-tile"><i class="material-icons doc-icon">storage</i><span data-i18n="home.database">Database</span></div>
+                                            </div>
+                                            <div class="col s12 m4">
+                                                <div class="info-tile"><i class="material-icons doc-icon">verified_user</i><span>JWT Auth</span></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -188,7 +188,7 @@
     <!-- README Modal -->
     <div id="readme-modal" class="modal modal-fixed-footer readme-modal">
         <div class="readme-modal-header">
-            <h4><i class="material-icons left">menu_book</i>TaskAPI - README</h4>
+            <h4><i class="material-icons left">menu_book</i><span data-i18n="readme.modalTitle">Task API - README</span></h4>
         </div>
         <div class="modal-content">
             <div id="readme-content" class="readme-content">
@@ -207,12 +207,12 @@
                             <div class="circle-clipper left"><div class="circle"></div></div>
                         </div>
                     </div>
-                    <p class="grey-text">Cargando README...</p>
+                    <p class="grey-text" data-i18n="readme.loading">Loading README...</p>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
-            <a href="#!" class="modal-close btn blue waves-effect waves-light">Cerrar</a>
+            <a href="#!" class="modal-close btn blue waves-effect waves-light" data-i18n="readme.close">Close</a>
         </div>
     </div>
     
@@ -226,26 +226,26 @@
         <div class="container">
             <div class="row">
                 <div class="col s12 m6">
-                    <h5 class="white-text">TaskAPI</h5>
-                    <p class="grey-text text-lighten-4">
-                        API moderna para gestión de tareas. Construida con pasión por el desarrollo de calidad.
+                    <h5 class="white-text">Task API</h5>
+                    <p class="grey-text text-lighten-4" data-i18n="footer.description">
+                        Modern API for task management. Built with passion for quality development.
                     </p>
                 </div>
                 <div class="col s12 m6">
-                    <h5 class="white-text">Enlaces Útiles</h5>
+                    <h5 class="white-text" data-i18n="footer.usefulLinks">Useful Links</h5>
                     <ul>
-                        <li><a class="white-text" href="/api-docs">Swagger</a></li>
-                        <li><a class="white-text" href="README.md">Documentación</a></li>
-                        <li><a class="white-text" href="#features">Características</a></li>
-                        <li><a class="white-text" href="#about">Acerca de</a></li>
+                        <li><a class="white-text" href="/api-docs" data-i18n="nav.swagger">Swagger</a></li>
+                        <li><a class="white-text" href="README.md" data-i18n="nav.documentation">Documentation</a></li>
+                        <li><a class="white-text" href="#features" data-i18n="nav.features">Features</a></li>
+                        <li><a class="white-text" href="#about" data-i18n="nav.about">About</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="footer-copyright">
             <div class="container">
-                <span>© 2025 TaskAPI. Todos los derechos reservados.</span>
-                <a class="grey-text text-lighten-4 right" href="#docs">Ir a Documentación</a>
+                <span data-i18n="footer.copyright">© 2026 Task API. All rights reserved.</span>
+                <a class="grey-text text-lighten-4 right" href="#docs" data-i18n="footer.goToDocs">Go to Documentation</a>
             </div>
         </div>
     </footer>
@@ -260,4 +260,3 @@
     <script src="pages/js/index.js"></script>
 </body>
 </html>
-

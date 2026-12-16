@@ -1,7 +1,7 @@
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
-const DB_NAME = process.env.DB_NAME || 'taskapi_db';
+const DB_NAME = process.env.DB_NAME || 'Task API_db';
 
 async function initDatabase() {
   const connection = await mysql.createConnection({

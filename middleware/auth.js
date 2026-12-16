@@ -4,7 +4,7 @@ function authMiddleware(req, res, next) {
 	const authHeader = req.headers.authorization;
 
 	if (!authHeader || !authHeader.startsWith('Bearer ')) {
-		return res.status(401).json({ success: false, message: 'Token de acceso no proporcionado' });
+		return res.status(401).json({ success: false, message: req.t('api.errors.noToken') });
 	}
 
 	const token = authHeader.split(' ')[1];
@@ -14,7 +14,7 @@ function authMiddleware(req, res, next) {
 		req.user = decoded;
 		next();
 	} catch (error) {
-		return res.status(401).json({ success: false, message: 'Token de acceso inválido o expirado' });
+		return res.status(401).json({ success: false, message: req.t('api.errors.invalidToken') });
 	}
 }
 

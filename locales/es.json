@@ -1,0 +1,266 @@
+{
+  "nav": {
+    "about": "Acerca de",
+    "features": "Características",
+    "documentation": "Documentación",
+    "swagger": "Swagger",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Task API - Inicio",
+    "heroSubtitle": "API robusta para gestión de tareas",
+    "heroText": "Una solución completa y escalable para la gestión de tareas con endpoints RESTful, autenticación segura y documentación detallada.",
+    "viewDocs": "Ver Documentación",
+    "exploreFeatures": "Explorar Características",
+    "aboutTitle": "Acerca de Task API",
+    "aboutText": "Task API es una API RESTful moderna diseñada para facilitar la gestión de tareas en aplicaciones web y móviles. Construida con tecnologías de vanguardia, ofrece una experiencia de desarrollo fluida y eficiente.",
+    "featuresTitle": "Características Principales",
+    "featureSecurityTitle": "Seguridad",
+    "featureSecurityText": "Autenticación JWT robusta y validación de datos para proteger tu información.",
+    "featurePerformanceTitle": "Rendimiento",
+    "featurePerformanceText": "Optimizada para respuestas rápidas y manejo eficiente de grandes volúmenes de datos.",
+    "featureRestTitle": "RESTful",
+    "featureRestText": "Endpoints bien estructurados siguiendo las mejores prácticas de APIs REST.",
+    "docsTitle": "Documentación",
+    "docsText": "Accede a la documentación completa de la API para comenzar a integrar Task API en tus proyectos.",
+    "quickStartTitle": "Guía de Inicio Rápido",
+    "quickStartText": "Aprende los conceptos básicos y realiza tu primera petición a la API en minutos.",
+    "viewReadme": "Ver README",
+    "apiReferenceTitle": "Referencia de API",
+    "apiReferenceText": "Documentación detallada de todos los endpoints, parámetros y respuestas.",
+    "viewApiDocs": "Ver API Docs",
+    "projectInfo": "Información del Proyecto",
+    "database": "Base de datos"
+  },
+  "notFound": {
+    "title": "Task API - 404",
+    "heading": "404 - Página No Encontrada"
+  },
+  "footer": {
+    "description": "API moderna para gestión de tareas. Construida con pasión por el desarrollo de calidad.",
+    "usefulLinks": "Enlaces Útiles",
+    "copyright": "© 2026 Task API. Todos los derechos reservados.",
+    "goToDocs": "Ir a Documentación"
+  },
+  "readme": {
+    "modalTitle": "Task API - README",
+    "loading": "Cargando README...",
+    "error": "Error al cargar el README",
+    "openNewTab": "Abrir en nueva pestaña",
+    "close": "Cerrar"
+  },
+  "apiDocs": {
+    "title": "Documentación de la API",
+    "mainEndpoints": "Endpoints Principales",
+    "listTasks": "Obtener todas las tareas",
+    "createTask": "Crear una nueva tarea",
+    "updateTask": "Actualizar una tarea específica",
+    "deleteTask": "Eliminar una tarea específica",
+    "authTitle": "Autenticación",
+    "authText": "La API utiliza JWT (JSON Web Tokens) para autenticación. Incluye el token en el header:",
+    "exampleTitle": "Ejemplo de Respuesta",
+    "exampleTaskTitle": "Ejemplo de tarea",
+    "exampleTaskDescription": "Descripción de la tarea",
+    "baseUrl": "Base URL",
+    "version": "Versión",
+    "close": "Cerrar"
+  },
+  "toast": {
+    "welcome": "¡Bienvenido a Task API! Explora la documentación para comenzar."
+  },
+  "api": {
+    "errors": {
+      "internal": "Error interno del servidor",
+      "invalidData": "Datos inválidos",
+      "readme": "Error al leer el README",
+      "noPermission": "No tienes permiso para realizar esta acción",
+      "noToken": "Token de acceso no proporcionado",
+      "invalidToken": "Token de acceso inválido o expirado",
+      "invalidCredentials": "Credenciales inválidas",
+      "inactiveUser": "El usuario está inactivo",
+      "adminOnlyAssign": "Solo un administrador puede asignar estado o perfil al crear un usuario",
+      "duplicateUser": "El email o nombre de usuario ya existe",
+      "permissionAlreadyAssigned": "El permiso ya está asignado a este perfil",
+      "permissionNotAssigned": "El permiso no está asignado a este perfil",
+      "notFound": {
+        "user": "Usuario no encontrado",
+        "task": "Tarea no encontrada",
+        "profile": "Perfil no encontrado",
+        "permission": "Permiso no encontrado"
+      }
+    },
+    "messages": {
+      "loginSuccess": "Login exitoso",
+      "userCreated": "Usuario creado exitosamente",
+      "userUpdated": "Usuario actualizado exitosamente",
+      "userDeleted": "Usuario eliminado exitosamente",
+      "taskCreated": "Tarea creada exitosamente",
+      "taskUpdated": "Tarea actualizada exitosamente",
+      "taskDeleted": "Tarea eliminada exitosamente",
+      "profileCreated": "Perfil creado exitosamente",
+      "profileUpdated": "Perfil actualizado exitosamente",
+      "profileDeleted": "Perfil eliminado exitosamente",
+      "profileAssigned": "Perfil asignado exitosamente",
+      "permissionAssigned": "Permiso asignado exitosamente",
+      "permissionRemoved": "Permiso eliminado del perfil exitosamente"
+    },
+    "validation": {
+      "profileNotFound": "El perfil especificado no existe",
+      "profileGuidRequired": "El GUID del perfil es obligatorio",
+      "permissionGuidRequired": "El GUID del permiso es obligatorio",
+      "email": {
+        "required": "El correo electrónico es obligatorio",
+        "invalid": "El correo electrónico no es válido",
+        "empty": "El correo electrónico no puede estar vacío"
+      },
+      "password": {
+        "required": "La contraseña es obligatoria",
+        "minLength": "La contraseña debe tener al menos 6 caracteres"
+      },
+      "userName": {
+        "required": "El nombre de usuario es obligatorio",
+        "empty": "El nombre de usuario no puede estar vacío",
+        "tooLong": "El nombre de usuario no puede exceder 50 caracteres"
+      },
+      "firstName": {
+        "required": "El primer nombre es obligatorio",
+        "empty": "El primer nombre no puede estar vacío",
+        "tooLong": "El primer nombre no puede exceder 100 caracteres"
+      },
+      "lastName1": {
+        "required": "El primer apellido es obligatorio",
+        "empty": "El primer apellido no puede estar vacío",
+        "tooLong": "El primer apellido no puede exceder 100 caracteres"
+      },
+      "lastName2": {
+        "tooLong": "El segundo apellido no puede exceder 100 caracteres"
+      },
+      "name": {
+        "required": "El nombre es obligatorio",
+        "empty": "El nombre no puede estar vacío",
+        "tooLong": "El nombre no puede exceder 100 caracteres"
+      },
+      "description": {
+        "profileTooLong": "La descripción no puede exceder 255 caracteres",
+        "taskTooLong": "La descripción no puede exceder 1000 caracteres"
+      },
+      "title": {
+        "required": "El título es obligatorio",
+        "empty": "El título no puede estar vacío",
+        "tooLong": "El título no puede exceder 200 caracteres"
+      }
+    }
+  },
+  "swagger": {
+    "ui": {
+      "Explore": "Explorar",
+      "Authorize": "Autorizar",
+      "Available authorizations": "Autorizaciones disponibles",
+      "Close": "Cerrar",
+      "Servers": "Servidores",
+      "Schemas": "Esquemas",
+      "Models": "Modelos",
+      "Homepage": "Inicio",
+      "Contact API Support": "Contactar con soporte de la API",
+      "default": "predeterminado",
+      "Try it out": "Probar",
+      "Cancel": "Cancelar",
+      "Execute": "Ejecutar",
+      "Clear": "Limpiar",
+      "Parameters": "Parámetros",
+      "No parameters": "Sin parámetros",
+      "Responses": "Respuestas",
+      "Code": "Código",
+      "Description": "Descripción",
+      "Links": "Enlaces",
+      "No links": "Sin enlaces",
+      "Media type": "Tipo de medio",
+      "Example Value": "Valor de ejemplo",
+      "Schema": "Esquema",
+      "Request body": "Cuerpo de la petición",
+      "Response body": "Cuerpo de la respuesta",
+      "Response headers": "Cabeceras de la respuesta",
+      "Server response": "Respuesta del servidor",
+      "Request URL": "URL de la petición",
+      "Download": "Descargar",
+      "Undocumented": "Sin documentar",
+      "Required": "Obligatorio",
+      "Deprecated": "Obsoleto",
+      "Send empty value": "Enviar valor vacío",
+      "Logout": "Cerrar sesión",
+      "Authorized": "Autorizado",
+      "Filter by tag": "Filtrar por etiqueta",
+      "Expand operation": "Expandir operación",
+      "Collapse operation": "Contraer operación",
+      "Expand all": "Expandir todo",
+      "Collapse all": "Contraer todo",
+      "Show": "Mostrar",
+      "Hide": "Ocultar",
+      "Name": "Nombre",
+      "Value": "Valor",
+      "Value:": "Valor:",
+      "Type": "Tipo",
+      "Select a definition": "Selecciona una definición",
+      "Learn more": "Más información",
+      "This operation does not require authorization": "Esta operación no requiere autorización",
+      "Value is required": "El valor es obligatorio",
+      "Errors": "Errores",
+      "Resolver error": "Error del resolver",
+      "Filter": "Filtrar",
+      "Copy to clipboard": "Copiar al portapapeles",
+      "Users": "Usuarios",
+      "Tasks": "Tareas",
+      "Profiles": "Perfiles",
+      "Permissions": "Permisos"
+    },
+    "spec": {
+      "Homepage": "Inicio",
+      "Serves the Task API homepage with Material Design interface": "Sirve la página de inicio de Task API con una interfaz Material Design",
+      "test server": "servidor de prueba",
+      "development server": "servidor de desarrollo",
+      "production server": "servidor de producción",
+      "Successful response": "Respuesta exitosa",
+      "Health check": "Comprobación de estado",
+      "Returns the health status of the API": "Devuelve el estado de salud de la API",
+      "API is healthy": "La API está operativa",
+      "Get README markdown": "Obtener el README en markdown",
+      "Returns the README.md file content as markdown": "Devuelve el contenido del archivo README.md en markdown",
+      "README content": "Contenido del README"
+    }
+  },
+  "master": {
+    "priorities": {
+      "very_low": { "description": "Muy baja" },
+      "low": { "description": "Baja" },
+      "medium": { "description": "Media" },
+      "high": { "description": "Alta" },
+      "very_high": { "description": "Muy alta" },
+      "critical": { "description": "Crítica" },
+      "immediate": { "description": "Inmediata" },
+      "urgent": { "description": "Urgente" }
+    },
+    "statuses": {
+      "created": { "description": "Creada" },
+      "assigned": { "description": "Asignada" },
+      "in_progress": { "description": "En progreso" },
+      "completed": { "description": "Completada" }
+    },
+    "profiles": {
+      "admin": { "name": "Administrador", "description": "Administrador del sistema con acceso completo" },
+      "user": { "name": "Usuario", "description": "Usuario estándar del sistema" },
+      "viewer": { "name": "Lector", "description": "Usuario de solo lectura" }
+    },
+    "permissions": {
+      "tasks_create": { "name": "Crear tareas", "description": "Permite crear nuevas tareas" },
+      "tasks_read": { "name": "Ver tareas", "description": "Permite listar y ver tareas" },
+      "tasks_update": { "name": "Actualizar tareas", "description": "Permite modificar tareas existentes" },
+      "tasks_delete": { "name": "Eliminar tareas", "description": "Permite eliminar tareas" },
+      "users_create": { "name": "Crear usuarios", "description": "Permite crear nuevos usuarios" },
+      "users_read": { "name": "Ver usuarios", "description": "Permite listar y ver usuarios" },
+      "users_update": { "name": "Actualizar usuarios", "description": "Permite modificar usuarios existentes" },
+      "users_delete": { "name": "Eliminar usuarios", "description": "Permite eliminar usuarios" },
+      "profiles_manage": { "name": "Gestionar perfiles", "description": "Permite gestionar perfiles de usuario" },
+      "permissions_manage": { "name": "Gestionar permisos", "description": "Permite gestionar permisos del sistema" }
+    }
+  }
+}

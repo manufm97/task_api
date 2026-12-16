@@ -4,7 +4,7 @@ require('dotenv').config()
 const express = require('express')
 const path = require('path')
 const swaggerJsdoc = require('swagger-jsdoc')
-const swaggerUi = require('swagger-ui-express')
+const swaggerUiDist = require('swagger-ui-dist')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -46,19 +46,38 @@ const swaggerOptions = {
 const specs = swaggerJsdoc(swaggerOptions)
 
 const fs = require('fs')
+const { i18nMiddleware, SUPPORTED_LANGUAGES } = require('./middleware/i18n')
+const { localizeSpec } = require('./middleware/swagger-i18n')
 
 app.disable('x-powered-by')
 app.use(express.json())
+app.use(i18nMiddleware)
 
-// Serve static files (CSS, JS, images, etc.)
-app.use(express.static(path.join(__dirname)))
+// Serve static frontend files only (never the server source)
+app.use('/pages', express.static(path.join(__dirname, 'pages')))
+app.use('/locales', express.static(path.join(__dirname, 'locales')))
+app.get('/README.md', (req, res) => {
+  res.sendFile(path.join(__dirname, 'README.md'))
+})
 
 // Import routes
 const tasksRoutes = require('./routes/tasks')
 const usersRoutes = require('./routes/users')
 
-// Swagger middleware
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs))
+// Swagger UI: our own page so a translation plugin can run before rendering
+app.use('/api-docs/assets', express.static(swaggerUiDist.getAbsoluteFSPath()))
+app.get('/api-docs/swagger.json', (req, res) => {
+  res.json(localizeSpec(specs, req.query.lang))
+})
+app.get('/api-docs', (req, res) => {
+  res.redirect('/api-docs/en')
+})
+app.get('/api-docs/:lang', (req, res) => {
+  if (!SUPPORTED_LANGUAGES.includes(req.params.lang)) {
+    return res.redirect('/api-docs/en')
+  }
+  res.sendFile(path.join(__dirname, 'pages/api-docs.html'))
+})
 
 // API routes
 app.use('/api/tasks', tasksRoutes)
@@ -71,7 +90,7 @@ app.use('/api/permissions', require('./routes/permissions'))
  * /:
  *   get:
  *     summary: Homepage
- *     description: Serves the TaskAPI homepage with Material Design interface
+ *     description: Serves the Task API homepage with Material Design interface
  *     security: []
  *     responses:
  *       200:
@@ -80,7 +99,7 @@ app.use('/api/permissions', require('./routes/permissions'))
  *           text/html:
  *             schema:
  *               type: string
- *               example: 'TaskAPI Homepage'
+ *               example: 'Task API Homepage'
  */
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'pages/index.html'))
@@ -138,7 +157,7 @@ app.get('/api/readme', (req, res) => {
   const readmePath = path.join(__dirname, 'README.md')
   fs.readFile(readmePath, 'utf8', (err, data) => {
     if (err) {
-      return res.status(500).json({ success: false, message: 'Error reading README' })
+      return res.status(500).json({ success: false, message: req.t('api.errors.readme') })
     }
     res.type('text/markdown').send(data)
   })
@@ -147,7 +166,7 @@ app.get('/api/readme', (req, res) => {
 // Catch-all route for 404 errors
 
 app.use((req, res) => {
-  res.sendFile(path.join(__dirname, 'pages/404.html'))
+  res.status(404).sendFile(path.join(__dirname, 'pages/404.html'))
 })
 
 app.listen(PORT, () => {

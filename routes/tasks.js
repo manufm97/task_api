@@ -3,6 +3,7 @@ const router = express.Router();
 const db = require('../config/database');
 const crypto = require('crypto');
 const authMiddleware = require('../middleware/auth');
+const { requirePermission } = require('../middleware/permissions');
 
 router.use(authMiddleware);
 
@@ -66,7 +67,7 @@ function mapTask(task) {
  *                     totalPages:
  *                       type: integer
  */
-router.get('/', async (req, res) => {
+router.get('/', requirePermission('tasks', 'read'), async (req, res) => {
 	try {
 		const page = parseInt(req.query.page) || 1;
 		const limit = parseInt(req.query.limit) || 10;
@@ -95,7 +96,7 @@ router.get('/', async (req, res) => {
 			pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -138,18 +139,18 @@ router.get('/', async (req, res) => {
  *                 message:
  *                   type: string
  */
-router.get('/:guid', async (req, res) => {
+router.get('/:guid', requirePermission('tasks', 'read'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const task = await db('tasks').where({ guid }).first();
 
 		if (!task) {
-			return res.status(404).json({ success: false, message: 'Tarea no encontrada' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.task') });
 		}
 
 		res.status(200).json({ success: true, data: mapTask(task) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -215,24 +216,24 @@ router.get('/:guid', async (req, res) => {
  *                   items:
  *                     type: string
  */
-router.post('/', async (req, res) => {
+router.post('/', requirePermission('tasks', 'create'), async (req, res) => {
 	try {
 		const { title, description, priority_id } = req.body;
 
 		const errors = [];
 
 		if (!title || title.trim() === '') {
-			errors.push('El título es obligatorio');
+			errors.push(req.t('api.validation.title.required'));
 		} else if (title.length > 200) {
-			errors.push('El título no puede exceder 200 caracteres');
+			errors.push(req.t('api.validation.title.tooLong'));
 		}
 
 		if (description && description.length > 1000) {
-			errors.push('La descripción no puede exceder 1000 caracteres');
+			errors.push(req.t('api.validation.description.taskTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const guid = crypto.randomUUID();
@@ -250,11 +251,11 @@ router.post('/', async (req, res) => {
 
 		res.status(201).json({
 			success: true,
-			message: 'Tarea creada exitosamente',
+			message: req.t('api.messages.taskCreated'),
 			data: mapTask(task),
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -310,7 +311,7 @@ router.post('/', async (req, res) => {
  *       400:
  *         description: Datos inválidos
  */
-router.put('/:guid', async (req, res) => {
+router.put('/:guid', requirePermission('tasks', 'update'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const { title, description, priority_id } = req.body;
@@ -318,23 +319,23 @@ router.put('/:guid', async (req, res) => {
 		const existing = await db('tasks').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Tarea no encontrada' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.task') });
 		}
 
 		const errors = [];
 
 		if (!title || title.trim() === '') {
-			errors.push('El título es obligatorio');
+			errors.push(req.t('api.validation.title.required'));
 		} else if (title.length > 200) {
-			errors.push('El título no puede exceder 200 caracteres');
+			errors.push(req.t('api.validation.title.tooLong'));
 		}
 
 		if (description && description.length > 1000) {
-			errors.push('La descripción no puede exceder 1000 caracteres');
+			errors.push(req.t('api.validation.description.taskTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		await db('tasks').where({ guid }).update({
@@ -346,9 +347,9 @@ router.put('/:guid', async (req, res) => {
 
 		const task = await db('tasks').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Tarea actualizada exitosamente', data: mapTask(task) });
+		res.status(200).json({ success: true, message: req.t('api.messages.taskUpdated'), data: mapTask(task) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -391,7 +392,7 @@ router.put('/:guid', async (req, res) => {
  *       400:
  *         description: Datos inválidos
  */
-router.patch('/:guid', async (req, res) => {
+router.patch('/:guid', requirePermission('tasks', 'update'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const { title, description, priority_id } = req.body;
@@ -399,40 +400,40 @@ router.patch('/:guid', async (req, res) => {
 		const existing = await db('tasks').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Tarea no encontrada' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.task') });
 		}
 
 		const errors = [];
 
 		if (title !== undefined) {
 			if (!title || title.trim() === '') {
-				errors.push('El título no puede estar vacío');
+				errors.push(req.t('api.validation.title.empty'));
 			} else if (title.length > 200) {
-				errors.push('El título no puede exceder 200 caracteres');
+				errors.push(req.t('api.validation.title.tooLong'));
 			}
 		}
 
-		if (description !== undefined && description.length > 1000) {
-			errors.push('La descripción no puede exceder 1000 caracteres');
+		if (description && description.length > 1000) {
+			errors.push(req.t('api.validation.description.taskTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const updateData = { updated_at: db.fn.now() };
 
 		if (title !== undefined) updateData.title = title.trim();
-		if (description !== undefined) updateData.description = description.trim();
+		if (description !== undefined) updateData.description = description ? description.trim() : null;
 		if (priority_id !== undefined) updateData.priority_id = priority_id;
 
 		await db('tasks').where({ guid }).update(updateData);
 
 		const task = await db('tasks').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Tarea actualizada exitosamente', data: mapTask(task) });
+		res.status(200).json({ success: true, message: req.t('api.messages.taskUpdated'), data: mapTask(task) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -468,21 +469,21 @@ router.patch('/:guid', async (req, res) => {
  *       400:
  *         description: GUID inválido
  */
-router.delete('/:guid', async (req, res) => {
+router.delete('/:guid', requirePermission('tasks', 'delete'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 
 		const task = await db('tasks').where({ guid }).first();
 
 		if (!task) {
-			return res.status(404).json({ success: false, message: 'Tarea no encontrada' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.task') });
 		}
 
 		await db('tasks').where({ guid }).del();
 
-		res.status(200).json({ success: true, message: 'Tarea eliminada exitosamente', data: mapTask(task) });
+		res.status(200).json({ success: true, message: req.t('api.messages.taskDeleted'), data: mapTask(task) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 

@@ -3,13 +3,21 @@ const router = express.Router();
 const db = require('../config/database');
 const crypto = require('crypto');
 const authMiddleware = require('../middleware/auth');
+const { requirePermission } = require('../middleware/permissions');
+const { translateRow } = require('../middleware/i18n');
 
-router.use(authMiddleware);
+router.use(authMiddleware, requirePermission('profiles', 'manage'));
 
-function mapProfile(row) {
+function mapProfile(row, t) {
 	if (!row) return null;
 	const { created_at, updated_at, ...rest } = row;
-	return { ...rest, createdAt: created_at, updatedAt: updated_at };
+	return translateRow(t, 'profiles', { ...rest, createdAt: created_at, updatedAt: updated_at });
+}
+
+function mapPermission(row, t) {
+	if (!row) return null;
+	const { created_at, updated_at, ...rest } = row;
+	return translateRow(t, 'permissions', { ...rest, createdAt: created_at, updatedAt: updated_at });
 }
 
 /**
@@ -115,7 +123,7 @@ router.get('/', async (req, res) => {
 			.limit(limit)
 			.orderBy('id', 'asc');
 
-		const data = rows.map(mapProfile);
+		const data = rows.map((row) => mapProfile(row, req.t));
 
 		res.status(200).json({
 			success: true,
@@ -123,7 +131,7 @@ router.get('/', async (req, res) => {
 			pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -163,7 +171,7 @@ router.get('/:guid', async (req, res) => {
 		const profile = await db('profiles').where({ guid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const permissions = await db('profile_permissions')
@@ -173,10 +181,10 @@ router.get('/:guid', async (req, res) => {
 
 		res.status(200).json({
 			success: true,
-			data: { ...mapProfile(profile), permissions: permissions.map(mapProfile) },
+			data: { ...mapProfile(profile, req.t), permissions: permissions.map((p) => mapPermission(p, req.t)) },
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -218,17 +226,17 @@ router.post('/', async (req, res) => {
 		const errors = [];
 
 		if (!name || name.trim() === '') {
-			errors.push('El nombre es obligatorio');
+			errors.push(req.t('api.validation.name.required'));
 		} else if (name.length > 100) {
-			errors.push('El nombre no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.name.tooLong'));
 		}
 
 		if (description && description.length > 255) {
-			errors.push('La descripción no puede exceder 255 caracteres');
+			errors.push(req.t('api.validation.description.profileTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const guid = crypto.randomUUID();
@@ -236,16 +244,16 @@ router.post('/', async (req, res) => {
 		await db('profiles').insert({
 			guid,
 			name: name.trim(),
-			description: description ? description.trim() : null,
+			description: description ? description.trim() : '',
 			created_at: db.fn.now(),
 			updated_at: db.fn.now(),
 		});
 
 		const profile = await db('profiles').where({ guid }).first();
 
-		res.status(201).json({ success: true, message: 'Perfil creado exitosamente', data: mapProfile(profile) });
+		res.status(201).json({ success: true, message: req.t('api.messages.profileCreated'), data: mapProfile(profile, req.t) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -293,36 +301,36 @@ router.put('/:guid', async (req, res) => {
 		const existing = await db('profiles').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const errors = [];
 
 		if (!name || name.trim() === '') {
-			errors.push('El nombre es obligatorio');
+			errors.push(req.t('api.validation.name.required'));
 		} else if (name.length > 100) {
-			errors.push('El nombre no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.name.tooLong'));
 		}
 
 		if (description && description.length > 255) {
-			errors.push('La descripción no puede exceder 255 caracteres');
+			errors.push(req.t('api.validation.description.profileTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		await db('profiles').where({ guid }).update({
 			name: name.trim(),
-			description: description ? description.trim() : null,
+			description: description ? description.trim() : '',
 			updated_at: db.fn.now(),
 		});
 
 		const profile = await db('profiles').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Perfil actualizado exitosamente', data: mapProfile(profile) });
+		res.status(200).json({ success: true, message: req.t('api.messages.profileUpdated'), data: mapProfile(profile, req.t) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -368,39 +376,39 @@ router.patch('/:guid', async (req, res) => {
 		const existing = await db('profiles').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const errors = [];
 
 		if (name !== undefined) {
 			if (!name || name.trim() === '') {
-				errors.push('El nombre no puede estar vacío');
+				errors.push(req.t('api.validation.name.empty'));
 			} else if (name.length > 100) {
-				errors.push('El nombre no puede exceder 100 caracteres');
+				errors.push(req.t('api.validation.name.tooLong'));
 			}
 		}
 
-		if (description !== undefined && description.length > 255) {
-			errors.push('La descripción no puede exceder 255 caracteres');
+		if (description && description.length > 255) {
+			errors.push(req.t('api.validation.description.profileTooLong'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const updateData = { updated_at: db.fn.now() };
 
 		if (name !== undefined) updateData.name = name.trim();
-		if (description !== undefined) updateData.description = description.trim();
+		if (description !== undefined) updateData.description = description ? description.trim() : '';
 
 		await db('profiles').where({ guid }).update(updateData);
 
 		const profile = await db('profiles').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Perfil actualizado exitosamente', data: mapProfile(profile) });
+		res.status(200).json({ success: true, message: req.t('api.messages.profileUpdated'), data: mapProfile(profile, req.t) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -432,14 +440,14 @@ router.delete('/:guid', async (req, res) => {
 		const profile = await db('profiles').where({ guid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		await db('profiles').where({ guid }).del();
 
-		res.status(200).json({ success: true, message: 'Perfil eliminado exitosamente', data: mapProfile(profile) });
+		res.status(200).json({ success: true, message: req.t('api.messages.profileDeleted'), data: mapProfile(profile, req.t) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -471,7 +479,7 @@ router.get('/:guid/permissions', async (req, res) => {
 		const profile = await db('profiles').where({ guid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const permissions = await db('profile_permissions')
@@ -479,9 +487,9 @@ router.get('/:guid/permissions', async (req, res) => {
 			.where('profile_permissions.profile_id', profile.id)
 			.select('permissions.*');
 
-		res.status(200).json({ success: true, data: permissions.map(mapProfile) });
+		res.status(200).json({ success: true, data: permissions.map((p) => mapPermission(p, req.t)) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -529,17 +537,17 @@ router.post('/:guid/permissions', async (req, res) => {
 		const profile = await db('profiles').where({ guid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		if (!permissionGuid) {
-			return res.status(400).json({ success: false, message: 'El GUID del permiso es obligatorio' });
+			return res.status(400).json({ success: false, message: req.t('api.validation.permissionGuidRequired') });
 		}
 
 		const permission = await db('permissions').where({ guid: permissionGuid }).first();
 
 		if (!permission) {
-			return res.status(404).json({ success: false, message: 'Permiso no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.permission') });
 		}
 
 		const existing = await db('profile_permissions')
@@ -547,7 +555,7 @@ router.post('/:guid/permissions', async (req, res) => {
 			.first();
 
 		if (existing) {
-			return res.status(409).json({ success: false, message: 'El permiso ya está asignado a este perfil' });
+			return res.status(409).json({ success: false, message: req.t('api.errors.permissionAlreadyAssigned') });
 		}
 
 		await db('profile_permissions').insert({
@@ -556,9 +564,9 @@ router.post('/:guid/permissions', async (req, res) => {
 			created_at: db.fn.now(),
 		});
 
-		res.status(201).json({ success: true, message: 'Permiso asignado exitosamente' });
+		res.status(201).json({ success: true, message: req.t('api.messages.permissionAssigned') });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -597,13 +605,13 @@ router.delete('/:guid/permissions/:permGuid', async (req, res) => {
 		const profile = await db('profiles').where({ guid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const permission = await db('permissions').where({ guid: permGuid }).first();
 
 		if (!permission) {
-			return res.status(404).json({ success: false, message: 'Permiso no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.permission') });
 		}
 
 		const existing = await db('profile_permissions')
@@ -611,14 +619,14 @@ router.delete('/:guid/permissions/:permGuid', async (req, res) => {
 			.first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'El permiso no está asignado a este perfil' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.permissionNotAssigned') });
 		}
 
 		await db('profile_permissions').where({ id: existing.id }).del();
 
-		res.status(200).json({ success: true, message: 'Permiso eliminado del perfil exitosamente' });
+		res.status(200).json({ success: true, message: req.t('api.messages.permissionRemoved') });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 

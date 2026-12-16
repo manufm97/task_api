@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskAPI - 404</title>
+    <title data-i18n="notFound.title">Task API - 404</title>
 
     <!-- Material Design Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -24,17 +24,18 @@
     <nav class="blue darken-2">
         <div class="nav-wrapper container">
             <a href="/" class="brand-logo">
-                <i class="material-icons left">code</i>TaskAPI
+                <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg>Task API
             </a>
             <ul id="nav-mobile" class="right hide-on-med-and-down">
-                <li><a href="#about" hx-get="/content/about" hx-target="#docs-content" hx-trigger="click">Acerca de</a>
+                <li><a href="#about" hx-get="/content/about" hx-target="#docs-content" hx-trigger="click" data-i18n="nav.about">About</a>
                 </li>
                 <li><a href="#features" hx-get="/content/features" hx-target="#docs-content"
-                        hx-trigger="click">Características</a></li>
+                        hx-trigger="click" data-i18n="nav.features">Features</a></li>
                 <li><a href="#docs" class="btn white blue-text waves-effect waves-light" hx-get="/content/docs"
-                        hx-target="#docs-content" hx-trigger="click">Documentación</a></li>
+                        hx-target="#docs-content" hx-trigger="click" data-i18n="nav.documentation">Documentation</a></li>
                 <li><a href="/api-docs" class="btn white blue-text waves-effect waves-light" hx-get="/api-docs"
-                        hx-target="#docs-content" hx-trigger="click">Swagger</a></li>
+                        hx-target="#docs-content" hx-trigger="click" data-i18n="nav.swagger">Swagger</a></li>
+                <li class="lang-switch"><div class="lang-dropdown"><button type="button" class="lang-trigger" aria-label="Language" aria-haspopup="listbox" aria-expanded="false"><img class="lang-flag" src="pages/flags/en.svg" alt=""></button><div class="lang-menu" role="listbox" hidden><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="en"><img class="lang-flag" src="pages/flags/en.svg" alt=""><span>English</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><img class="lang-flag" src="pages/flags/es.svg" alt=""><span>Castellano</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="gl"><img class="lang-flag" src="pages/flags/gl.svg" alt=""><span>Galego</span></button></div></div></li>
             </ul>
 
             <!-- Mobile menu trigger -->
@@ -46,9 +47,10 @@
 
     <!-- Mobile Sidenav -->
     <ul class="sidenav" id="mobile-demo">
-        <li><a href="#about">Acerca de</a></li>
-        <li><a href="#features">Características</a></li>
-        <li><a href="#docs">Documentación</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#docs" data-i18n="nav.documentation">Documentation</a></li>
+        <li class="lang-switch"><div class="lang-dropdown"><button type="button" class="lang-trigger" aria-label="Language" aria-haspopup="listbox" aria-expanded="false"><img class="lang-flag" src="pages/flags/en.svg" alt=""></button><div class="lang-menu" role="listbox" hidden><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="en"><img class="lang-flag" src="pages/flags/en.svg" alt=""><span>English</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><img class="lang-flag" src="pages/flags/es.svg" alt=""><span>Castellano</span></button><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="gl"><img class="lang-flag" src="pages/flags/gl.svg" alt=""><span>Galego</span></button></div></div></li>
     </ul>
 
     <!-- Dynamic Content Area -->
@@ -56,8 +58,8 @@
         <div class="container">
             <div id="docs-content" class="row">
                 <h1 class="hero-title blue-text text-darken-2">
-                    <i class="material-icons large">api</i><br>
-                    404 - Página No Encontrada
+                    <svg class="logo logo-hero" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg>
+                    <span data-i18n="notFound.heading">404 - Page Not Found</span>
                 </h1>
             </div>
         </div>
@@ -68,25 +70,25 @@
         <div class="container">
             <div class="row">
                 <div class="col s12 m6">
-                    <h5 class="white-text">TaskAPI</h5>
-                    <p class="grey-text text-lighten-4">
-                        API moderna para gestión de tareas. Construida con pasión por el desarrollo de calidad.
+                    <h5 class="white-text">Task API</h5>
+                    <p class="grey-text text-lighten-4" data-i18n="footer.description">
+                        Modern API for task management. Built with passion for quality development.
                     </p>
                 </div>
                 <div class="col s12 m6">
-                    <h5 class="white-text">Enlaces Útiles</h5>
+                    <h5 class="white-text" data-i18n="footer.usefulLinks">Useful Links</h5>
                     <ul>
-                        <li><a class="white-text" href="README.md">Documentación</a></li>
-                        <li><a class="white-text" href="#features">Características</a></li>
-                        <li><a class="white-text" href="#about">Acerca de</a></li>
+                        <li><a class="white-text" href="README.md" data-i18n="nav.documentation">Documentation</a></li>
+                        <li><a class="white-text" href="#features" data-i18n="nav.features">Features</a></li>
+                        <li><a class="white-text" href="#about" data-i18n="nav.about">About</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="footer-copyright">
             <div class="container">
-                <span>© 2025 TaskAPI. Todos los derechos reservados.</span>
-                <a class="grey-text text-lighten-4 right" href="#docs">Ir a Documentación</a>
+                <span data-i18n="footer.copyright">© 2026 Task API. All rights reserved.</span>
+                <a class="grey-text text-lighten-4 right" href="#docs" data-i18n="footer.goToDocs">Go to Documentation</a>
             </div>
         </div>
     </footer>

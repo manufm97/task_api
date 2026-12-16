@@ -5,6 +5,8 @@ const crypto = require('crypto');
 const argon2 = require('argon2');
 const jwt = require('jsonwebtoken');
 const authMiddleware = require('../middleware/auth');
+const { requirePermission, callerHasPermission } = require('../middleware/permissions');
+const { translateRow } = require('../middleware/i18n');
 
 router.use((req, res, next) => {
 	if ((req.path === '/login' || req.path === '/') && req.method === 'POST') {
@@ -121,7 +123,7 @@ function mapUser(user) {
  *                     totalPages:
  *                       type: integer
  */
-router.get('/', async (req, res) => {
+router.get('/', requirePermission('users', 'read'), async (req, res) => {
 	try {
 		const page = parseInt(req.query.page) || 1;
 		const limit = parseInt(req.query.limit) || 10;
@@ -152,7 +154,7 @@ router.get('/', async (req, res) => {
 			pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
 		});
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -195,19 +197,19 @@ router.get('/', async (req, res) => {
  *                 message:
  *                   type: string
  */
-router.get('/:guid', async (req, res) => {
+router.get('/:guid', requirePermission('users', 'read'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 
 		const user = await db('users').where({ guid }).first();
 
 		if (!user) {
-			return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.user') });
 		}
 
 		res.status(200).json({ success: true, data: mapUser(user) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -263,29 +265,33 @@ router.post('/login', async (req, res) => {
 		const errors = [];
 
 		if (!email || email.trim() === '') {
-			errors.push('El correo electrónico es obligatorio');
+			errors.push(req.t('api.validation.email.required'));
 		} else if (!/\S+@\S+\.\S+/.test(email)) {
-			errors.push('El correo electrónico no es válido');
+			errors.push(req.t('api.validation.email.invalid'));
 		}
 
 		if (!password || password.trim() === '') {
-			errors.push('La contraseña es obligatoria');
+			errors.push(req.t('api.validation.password.required'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const user = await db('users').where({ email: email.trim().toLowerCase() }).first();
 
 		if (!user) {
-			return res.status(401).json({ success: false, message: 'Credenciales inválidas' });
+			return res.status(401).json({ success: false, message: req.t('api.errors.invalidCredentials') });
 		}
 
 		const validPassword = await argon2.verify(user.password, password);
 
 		if (!validPassword) {
-			return res.status(401).json({ success: false, message: 'Credenciales inválidas' });
+			return res.status(401).json({ success: false, message: req.t('api.errors.invalidCredentials') });
+		}
+
+		if (!user.active) {
+			return res.status(403).json({ success: false, message: req.t('api.errors.inactiveUser') });
 		}
 
 		const token = jwt.sign(
@@ -294,9 +300,9 @@ router.post('/login', async (req, res) => {
 			{ expiresIn: '1h' }
 		);
 
-		res.status(200).json({ success: true, message: 'Login exitoso', sessionToken: token, data: mapUser(user) });
+		res.status(200).json({ success: true, message: req.t('api.messages.loginSuccess'), sessionToken: token, data: mapUser(user) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -398,38 +404,44 @@ router.post('/', async (req, res) => {
 	try {
 		const { user_name, first_name, last_name_1, last_name_2, email, password, active, profileGuid } = req.body;
 
+		const canAssign = await callerHasPermission(req, 'users', 'create');
+
+		if (!canAssign && (active || profileGuid)) {
+			return res.status(403).json({ success: false, message: req.t('api.errors.adminOnlyAssign') });
+		}
+
 		const errors = [];
 
 		if (!user_name || user_name.trim() === '') {
-			errors.push('El nombre de usuario es obligatorio');
+			errors.push(req.t('api.validation.userName.required'));
 		} else if (user_name.length > 50) {
-			errors.push('El nombre de usuario no puede exceder 50 caracteres');
+			errors.push(req.t('api.validation.userName.tooLong'));
 		}
 
 		if (!first_name || first_name.trim() === '') {
-			errors.push('El primer nombre es obligatorio');
+			errors.push(req.t('api.validation.firstName.required'));
 		} else if (first_name.length > 100) {
-			errors.push('El primer nombre no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.firstName.tooLong'));
 		}
 
 		if (!last_name_1 || last_name_1.trim() === '') {
-			errors.push('El primer apellido es obligatorio');
+			errors.push(req.t('api.validation.lastName1.required'));
 		} else if (last_name_1.length > 100) {
-			errors.push('El primer apellido no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.lastName1.tooLong'));
 		}
 
 		if (last_name_2 && last_name_2.length > 100) {
-			errors.push('El segundo apellido no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.lastName2.tooLong'));
 		}
 
 		if (!email || email.trim() === '') {
-			errors.push('El correo electrónico es obligatorio');
+			errors.push(req.t('api.validation.email.required'));
 		} else if (!/\S+@\S+\.\S+/.test(email)) {
-			errors.push('El correo electrónico no es válido');
+			errors.push(req.t('api.validation.email.invalid'));
 		}
 
 		if (!password || password.length < 6) {
-			errors.push('La contraseña debe tener al menos 6 caracteres');
+			errors.push(req.t('api.validation.password.minLength'));
 		}
 
 		let profile = null;
@@ -437,12 +449,12 @@ router.post('/', async (req, res) => {
 		if (profileGuid) {
 			profile = await db('profiles').where({ guid: profileGuid }).first();
 			if (!profile) {
-				errors.push('El perfil especificado no existe');
+				errors.push(req.t('api.validation.profileNotFound'));
 			}
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const passwordHash = await argon2.hash(password);
@@ -474,19 +486,20 @@ router.post('/', async (req, res) => {
 
 		const userData = mapUser(user);
 		if (profile) {
-			userData.profile = { guid: profile.guid, name: profile.name, description: profile.description };
+			const localized = translateRow(req.t, 'profiles', { code: profile.code, name: profile.name, description: profile.description });
+			userData.profile = { guid: profile.guid, name: localized.name, description: localized.description };
 		}
 
 		res.status(201).json({
 			success: true,
-			message: 'Usuario creado exitosamente',
+			message: req.t('api.messages.userCreated'),
 			data: userData,
 		});
 	} catch (error) {
 		if (error.code === 'ER_DUP_ENTRY') {
-			return res.status(409).json({ success: false, message: 'El email o nombre de usuario ya existe' });
+			return res.status(409).json({ success: false, message: req.t('api.errors.duplicateUser') });
 		}
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -560,7 +573,7 @@ router.post('/', async (req, res) => {
  *       400:
  *         description: Datos inválidos
  */
-router.put('/:guid', async (req, res) => {
+router.put('/:guid', requirePermission('users', 'update'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const { user_name, first_name, last_name_1, last_name_2, email, password, active } = req.body;
@@ -568,45 +581,45 @@ router.put('/:guid', async (req, res) => {
 		const existing = await db('users').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.user') });
 		}
 
 		const errors = [];
 
 		if (!user_name || user_name.trim() === '') {
-			errors.push('El nombre de usuario es obligatorio');
+			errors.push(req.t('api.validation.userName.required'));
 		} else if (user_name.length > 50) {
-			errors.push('El nombre de usuario no puede exceder 50 caracteres');
+			errors.push(req.t('api.validation.userName.tooLong'));
 		}
 
 		if (!first_name || first_name.trim() === '') {
-			errors.push('El primer nombre es obligatorio');
+			errors.push(req.t('api.validation.firstName.required'));
 		} else if (first_name.length > 100) {
-			errors.push('El primer nombre no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.firstName.tooLong'));
 		}
 
 		if (!last_name_1 || last_name_1.trim() === '') {
-			errors.push('El primer apellido es obligatorio');
+			errors.push(req.t('api.validation.lastName1.required'));
 		} else if (last_name_1.length > 100) {
-			errors.push('El primer apellido no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.lastName1.tooLong'));
 		}
 
 		if (last_name_2 && last_name_2.length > 100) {
-			errors.push('El segundo apellido no puede exceder 100 caracteres');
+			errors.push(req.t('api.validation.lastName2.tooLong'));
 		}
 
 		if (!email || email.trim() === '') {
-			errors.push('El correo electrónico es obligatorio');
+			errors.push(req.t('api.validation.email.required'));
 		} else if (!/\S+@\S+\.\S+/.test(email)) {
-			errors.push('El correo electrónico no es válido');
+			errors.push(req.t('api.validation.email.invalid'));
 		}
 
 		if (password && password.length < 6) {
-			errors.push('La contraseña debe tener al menos 6 caracteres');
+			errors.push(req.t('api.validation.password.minLength'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const updateData = {
@@ -627,12 +640,12 @@ router.put('/:guid', async (req, res) => {
 
 		const user = await db('users').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Usuario actualizado exitosamente', data: mapUser(user) });
+		res.status(200).json({ success: true, message: req.t('api.messages.userUpdated'), data: mapUser(user) });
 	} catch (error) {
 		if (error.code === 'ER_DUP_ENTRY') {
-			return res.status(409).json({ success: false, message: 'El email o nombre de usuario ya existe' });
+			return res.status(409).json({ success: false, message: req.t('api.errors.duplicateUser') });
 		}
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -689,7 +702,7 @@ router.put('/:guid', async (req, res) => {
  *       400:
  *         description: Datos inválidos
  */
-router.patch('/:guid', async (req, res) => {
+router.patch('/:guid', requirePermission('users', 'update'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const { user_name, first_name, last_name_1, last_name_2, email, password, active } = req.body;
@@ -697,53 +710,53 @@ router.patch('/:guid', async (req, res) => {
 		const existing = await db('users').where({ guid }).first();
 
 		if (!existing) {
-			return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.user') });
 		}
 
 		const errors = [];
 
 		if (user_name !== undefined) {
 			if (!user_name || user_name.trim() === '') {
-				errors.push('El nombre de usuario no puede estar vacío');
+				errors.push(req.t('api.validation.userName.empty'));
 			} else if (user_name.length > 50) {
-				errors.push('El nombre de usuario no puede exceder 50 caracteres');
+				errors.push(req.t('api.validation.userName.tooLong'));
 			}
 		}
 
 		if (first_name !== undefined) {
 			if (!first_name || first_name.trim() === '') {
-				errors.push('El primer nombre no puede estar vacío');
+				errors.push(req.t('api.validation.firstName.empty'));
 			} else if (first_name.length > 100) {
-				errors.push('El primer nombre no puede exceder 100 caracteres');
+				errors.push(req.t('api.validation.firstName.tooLong'));
 			}
 		}
 
 		if (last_name_1 !== undefined) {
 			if (!last_name_1 || last_name_1.trim() === '') {
-				errors.push('El primer apellido no puede estar vacío');
+				errors.push(req.t('api.validation.lastName1.empty'));
 			} else if (last_name_1.length > 100) {
-				errors.push('El primer apellido no puede exceder 100 caracteres');
+				errors.push(req.t('api.validation.lastName1.tooLong'));
 			}
 		}
 
-		if (last_name_2 !== undefined && last_name_2.length > 100) {
-			errors.push('El segundo apellido no puede exceder 100 caracteres');
+		if (last_name_2 && last_name_2.length > 100) {
+			errors.push(req.t('api.validation.lastName2.tooLong'));
 		}
 
 		if (email !== undefined) {
 			if (!email || email.trim() === '') {
-				errors.push('El correo electrónico no puede estar vacío');
+				errors.push(req.t('api.validation.email.empty'));
 			} else if (!/\S+@\S+\.\S+/.test(email)) {
-				errors.push('El correo electrónico no es válido');
+				errors.push(req.t('api.validation.email.invalid'));
 			}
 		}
 
 		if (password !== undefined && password.length < 6) {
-			errors.push('La contraseña debe tener al menos 6 caracteres');
+			errors.push(req.t('api.validation.password.minLength'));
 		}
 
 		if (errors.length > 0) {
-			return res.status(400).json({ success: false, message: 'Datos inválidos', errors });
+			return res.status(400).json({ success: false, message: req.t('api.errors.invalidData'), errors });
 		}
 
 		const updateData = { updated_at: db.fn.now() };
@@ -751,7 +764,7 @@ router.patch('/:guid', async (req, res) => {
 		if (user_name !== undefined) updateData.user_name = user_name.trim();
 		if (first_name !== undefined) updateData.first_name = first_name.trim();
 		if (last_name_1 !== undefined) updateData.last_name_1 = last_name_1.trim();
-		if (last_name_2 !== undefined) updateData.last_name_2 = last_name_2.trim();
+		if (last_name_2 !== undefined) updateData.last_name_2 = last_name_2 ? last_name_2.trim() : null;
 		if (email !== undefined) updateData.email = email.trim().toLowerCase();
 		if (password !== undefined) updateData.password = await argon2.hash(password);
 		if (active !== undefined) updateData.active = active;
@@ -760,12 +773,12 @@ router.patch('/:guid', async (req, res) => {
 
 		const user = await db('users').where({ guid }).first();
 
-		res.status(200).json({ success: true, message: 'Usuario actualizado exitosamente', data: mapUser(user) });
+		res.status(200).json({ success: true, message: req.t('api.messages.userUpdated'), data: mapUser(user) });
 	} catch (error) {
 		if (error.code === 'ER_DUP_ENTRY') {
-			return res.status(409).json({ success: false, message: 'El email o nombre de usuario ya existe' });
+			return res.status(409).json({ success: false, message: req.t('api.errors.duplicateUser') });
 		}
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -801,21 +814,21 @@ router.patch('/:guid', async (req, res) => {
  *       400:
  *         description: GUID inválido
  */
-router.delete('/:guid', async (req, res) => {
+router.delete('/:guid', requirePermission('users', 'delete'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 
 		const user = await db('users').where({ guid }).first();
 
 		if (!user) {
-			return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.user') });
 		}
 
 		await db('users').where({ guid }).del();
 
-		res.status(200).json({ success: true, message: 'Usuario eliminado exitosamente', data: mapUser(user) });
+		res.status(200).json({ success: true, message: req.t('api.messages.userDeleted'), data: mapUser(user) });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
@@ -855,25 +868,25 @@ router.delete('/:guid', async (req, res) => {
  *       400:
  *         description: Datos inválidos
  */
-router.patch('/:guid/profile', async (req, res) => {
+router.patch('/:guid/profile', requirePermission('users', 'update'), async (req, res) => {
 	try {
 		const { guid } = req.params;
 		const { profileGuid } = req.body;
 
 		if (!profileGuid) {
-			return res.status(400).json({ success: false, message: 'El GUID del perfil es obligatorio' });
+			return res.status(400).json({ success: false, message: req.t('api.validation.profileGuidRequired') });
 		}
 
 		const user = await db('users').where({ guid }).first();
 
 		if (!user) {
-			return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.user') });
 		}
 
 		const profile = await db('profiles').where({ guid: profileGuid }).first();
 
 		if (!profile) {
-			return res.status(404).json({ success: false, message: 'Perfil no encontrado' });
+			return res.status(404).json({ success: false, message: req.t('api.errors.notFound.profile') });
 		}
 
 		const existing = await db('user_profiles').where({ user_id: user.id }).first();
@@ -889,9 +902,9 @@ router.patch('/:guid/profile', async (req, res) => {
 			});
 		}
 
-		res.status(200).json({ success: true, message: 'Perfil asignado exitosamente' });
+		res.status(200).json({ success: true, message: req.t('api.messages.profileAssigned') });
 	} catch (error) {
-		res.status(500).json({ success: false, message: 'Error interno del servidor', error: error.message });
+		res.status(500).json({ success: false, message: req.t('api.errors.internal'), error: error.message });
 	}
 });
 
